@@ -1,5 +1,7 @@
 "use client";
 import { useEffect, useState } from "react";
+import Navbar from "../../components/Navbar";
+import Footer from "../../components/Footer";
 
 export default function ArticlePage() {
   const [scrollProgress, setScrollProgress] = useState(0);
@@ -19,53 +21,36 @@ export default function ArticlePage() {
   }, []);
 
   return (
-    <main className="min-h-screen bg-[#0c0b0a] text-[#efe9df]">
+    <>
+    <main id="main" className="min-h-screen bg-paper text-ink pt-[var(--nav-h)]">
       {/* Scroll Progress Bar */}
-      <div className="fixed top-0 left-0 w-full h-[3px] bg-white/10 z-[200]">
+      <div className="fixed top-[var(--nav-h)] left-0 w-full h-[3px] bg-paper-3 z-[200]">
         <div
-          className="h-full bg-[#c8a86b] text-[#171310] transition-all duration-150"
+          className="h-full bg-signal text-signal-ink transition-all duration-150"
           style={{ width: `${scrollProgress}%` }}
         />
       </div>
-
-      {/* Clean Navigation Bar */}
-      <nav className="sticky top-0 z-50 bg-[#0c0b0a]/85 backdrop-blur-md border-b border-white/10 px-6 py-5">
-        <div className="max-w-4xl mx-auto flex items-center justify-between">
-          <a href="/" className="flex items-center gap-3 shrink-0">
-            {/* Accent Dot */}
-            <div className="w-2.5 h-2.5 rounded-full bg-[#c8a86b] text-[#171310] shadow-[0_0_8px_rgba(120, 113, 108,0.3)]" />
-            <span className="text-[17px] font-bold tracking-tight font-serif text-[#f2ede3]">
-              Pankaj Kumar
-            </span>
-          </a>
-          <a
-            href="/insights"
-            className="text-sm font-medium text-[#a89f8f] hover:text-[#f2ede3] transition-colors duration-300 flex items-center gap-1.5"
-          >
-            <span>←</span> Back to Insights
-          </a>
-        </div>
-      </nav>
+      <Navbar />
 
       {/* Article */}
       <article className="max-w-3xl mx-auto px-6 py-20">
         {/* Tag */}
-        <div className="inline-flex items-center px-3 py-1 rounded-full bg-white/[0.06] text-[#f2ede3] border border-white/10 text-[11px] uppercase tracking-[0.08em] mb-8 font-medium">
+        <div className="inline-flex items-center px-3 py-1 rounded-full bg-paper-3 text-ink border border-rule text-xs mb-8 font-medium">
           AI Governance
         </div>
 
         {/* Title */}
-        <h1 className="text-[36px] md:text-[46px] leading-[1.1] tracking-[-0.03em] font-serif text-[#efe9df]">
+        <h1 className="text-[36px] md:text-[46px] leading-[1.1] tracking-[-0.03em] font-display text-ink">
           The Accountability Gap: Governance Frameworks Meet the Autonomous Agent
         </h1>
 
         {/* Subtitle */}
-        <p className="mt-6 text-[19px] leading-[1.7] text-[#8a8175] italic">
+        <p className="mt-6 text-[19px] leading-[1.7] text-muted italic">
           NIST&apos;s AI RMF, ISO 42001, and the EU AI Act were written for a model that produces an output a human then acts on. Agents act directly — and the owner of record, the audit trail, and the kill switch are all still being retrofitted.
         </p>
 
         {/* Meta */}
-        <div className="mt-8 pb-10 border-b border-white/10 text-[13px] text-[#8a8175] flex items-center gap-3 flex-wrap">
+        <div className="mt-8 pb-10 border-b border-rule text-sm text-muted flex items-center gap-3 flex-wrap">
           <span>Pankaj Kumar</span>
           <span>•</span>
           <span>September 2026</span>
@@ -74,7 +59,7 @@ export default function ArticlePage() {
         </div>
 
         {/* Intro */}
-        <section className="mt-14 space-y-7 text-[18px] leading-[2] text-[#efe9df]">
+        <section className="mt-14 space-y-7 text-[18px] leading-[2] text-ink">
           <p>
             Most AI governance in production today inherited its shape from a period when the deliverable was a prediction. A model scored a loan application, flagged a transaction, or drafted a paragraph, and a person downstream decided what to do with that output. The governance artifacts we standardized around — a model card, a risk classification, a human-review checkpoint, a documented owner — all assume that a human decision sits between the model and any consequence in the world.
           </p>
@@ -90,11 +75,11 @@ export default function ArticlePage() {
 
         {/* Section 1 */}
         <section className="mt-20">
-          <h2 className="text-[28px] leading-[1.2] tracking-[-0.02em] font-serif text-[#efe9df]">
+          <h2 className="text-[28px] leading-[1.2] tracking-[-0.02em] font-display text-ink">
             The frameworks govern the model, not the actor
           </h2>
 
-          <div className="mt-8 space-y-7 text-[18px] leading-[2] text-[#efe9df]">
+          <div className="mt-8 space-y-7 text-[18px] leading-[2] text-ink">
             <p>
               Read the control catalogs closely and the assumption is everywhere. NIST&apos;s RMF organizes work around Govern, Map, Measure, and Manage functions that are anchored to an AI <em>system</em> and its intended context of use. ISO/IEC 42001 certifies an AI <em>management system</em> — the organizational process around building and operating models. The EU AI Act classifies obligations by the <em>risk of the use case</em> and layers separate rules for general-purpose models on top. All three are coherent, and all three take the model, or the process that produces it, as the object of governance.
             </p>
@@ -111,11 +96,11 @@ export default function ArticlePage() {
 
         {/* Section 2 */}
         <section className="mt-20">
-          <h2 className="text-[28px] leading-[1.2] tracking-[-0.02em] font-serif text-[#efe9df]">
+          <h2 className="text-[28px] leading-[1.2] tracking-[-0.02em] font-display text-ink">
             The agent is a non-human identity, and it outnumbers you
           </h2>
 
-          <div className="mt-8 space-y-7 text-[18px] leading-[2] text-[#efe9df]">
+          <div className="mt-8 space-y-7 text-[18px] leading-[2] text-ink">
             <p>
               Security teams already had a name for what an agent is before the AI vocabulary arrived: a non-human identity. Service accounts, API keys, workload identities, and bot credentials have outnumbered human identities in most enterprises for years, and they have long been the harder half to govern — created for a task, granted broad access for convenience, and rarely retired. Agents are non-human identities with a language model deciding, at runtime, how to use their access.
             </p>
@@ -132,11 +117,11 @@ export default function ArticlePage() {
 
         {/* Section 3 */}
         <section className="mt-20">
-          <h2 className="text-[28px] leading-[1.2] tracking-[-0.02em] font-serif text-[#efe9df]">
+          <h2 className="text-[28px] leading-[1.2] tracking-[-0.02em] font-display text-ink">
             The audit trail records the call, not the intent
           </h2>
 
-          <div className="mt-8 space-y-7 text-[18px] leading-[2] text-[#efe9df]">
+          <div className="mt-8 space-y-7 text-[18px] leading-[2] text-ink">
             <p>
               When something goes wrong and governance asks the accountability question — who decided this, and on what basis — the artifacts an agent leaves behind answer a narrower question than the one being asked. The logs show that the agent called <code>refund.issue</code> with a set of arguments at a timestamp. They rarely show the reasoning that selected that action, the document whose text steered it there, or the human who owns the outcome.
             </p>
@@ -153,11 +138,11 @@ export default function ArticlePage() {
 
         {/* Section 4 */}
         <section className="mt-20">
-          <h2 className="text-[28px] leading-[1.2] tracking-[-0.02em] font-serif text-[#efe9df]">
+          <h2 className="text-[28px] leading-[1.2] tracking-[-0.02em] font-display text-ink">
             What changes when you govern the actor
           </h2>
 
-          <div className="mt-8 space-y-7 text-[18px] leading-[2] text-[#efe9df]">
+          <div className="mt-8 space-y-7 text-[18px] leading-[2] text-ink">
             <p>
               <strong>Register the agent, not just the model.</strong> The unit of governance is the deployed loop — model plus tools plus credential plus trigger — and it needs its own record: what it can touch, which identity it runs as, what it is allowed to do without a human, and who is accountable when it does. A model card describing the base model does not answer any of those, and the answers change every time the wiring changes.
             </p>
@@ -181,18 +166,15 @@ export default function ArticlePage() {
         </section>
 
         {/* Divider */}
-        <div className="h-px bg-white/10 my-16" />
+        <div className="h-px bg-paper-3 my-16" />
 
         {/* Closing */}
-        <div className="border-l-[3px] border-white/10 pl-6 text-[18px] italic leading-[2] text-[#8a8175]">
+        <div className="border-l-[3px] border-rule pl-6 text-[18px] italic leading-[2] text-muted">
           Pankaj Kumar builds AI and operational intelligence systems at NordNeuron, with a focus on LLM architecture, freight analytics, and enterprise automation — including the identity, access, and audit scaffolding that keeps autonomous agents governable in production.
         </div>
       </article>
-
-      {/* Footer */}
-      <footer className="border-t border-white/10 px-6 py-10 text-center text-[13px] text-[#8a8175]">
-        © 2026 Pankaj Kumar · Enterprise AI & Logistics Intelligence
-      </footer>
     </main>
+      <Footer />
+    </>
   );
 }

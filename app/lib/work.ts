@@ -90,6 +90,13 @@ export const workGroups: WorkGroup[] = [
         links: [{ label: "Code and paper", href: gh("pankajlp/bindformer-hierarchical-residue-atom-co-attention") }],
       },
       {
+        title: "Breast mass classification, done properly",
+        status: "Benchmark",
+        summary:
+          "Nested cross-validation on the 569-case Wisconsin diagnostic dataset: logistic regression and an SVM reach 98.1% accuracy and AUC above .995. It also shows why an earlier 98.8% figure can't be trusted until its pipeline is recovered: resampling and feature selection may have leaked across folds.",
+        links: [{ label: "Code and paper", href: gh("pankajlp/wdbc-benchmark") }],
+      },
+      {
         title: "Answer-checker bias in LLM leaderboards",
         status: "Paper",
         summary:
@@ -141,6 +148,13 @@ export const workGroups: WorkGroup[] = [
         links: [{ label: "Code", href: gh("pankajlp/voice-twin") }],
       },
       {
+        title: "TextToSQL",
+        status: "Open source",
+        summary:
+          "Ask a question in plain English; an LLM writes the SQL, and the app runs it read-only against SQLite and shows both the query and the answer.",
+        links: [{ label: "Code", href: gh("pankajlp/texttosql-app") }],
+      },
+      {
         title: "Probe: AI web security agent",
         status: "Open source",
         summary:
@@ -176,6 +190,44 @@ export const workGroups: WorkGroup[] = [
         status: "Live",
         summary: "Free, interactive Excel practice in the browser, with guided exercises.",
         links: [{ label: "Open", href: "https://youlearndata.com" }],
+      },
+      {
+        title: "Stridr",
+        status: "Mobile app",
+        summary:
+          "A Strava-style run, ride and hike tracker for iOS and Android: on-device GPS, background tracking, offline-first sync, segments with leaderboards, challenges, clubs and a social feed. Expo and React Native.",
+        links: [{ label: "Code", href: gh("pankajlp/stridr-app") }],
+      },
+      {
+        title: "Commonplace",
+        status: "Live",
+        summary:
+          "A local-first notes app: Markdown, instant local search, and an encrypted vault with sign-in and encrypted sync.",
+        links: [
+          { label: "Open", href: "https://notes.nordneuron.com" },
+          { label: "Code", href: gh("pankajlp/commonplace") },
+        ],
+      },
+      {
+        title: "Job Application Tailor and Work-Visa Fit Report",
+        status: "Live",
+        summary:
+          "Paste a resume and a job description for an ATS match score, a tailored resume and a cover letter; or get a work-visa fit report across 27 countries.",
+        links: [
+          { label: "Job Tailor", href: "/labs/job-tailor" },
+          { label: "Visa report", href: "/labs/visa-report" },
+          { label: "Code", href: gh("NordNeuron/job-cockpit") },
+        ],
+      },
+      {
+        title: "DCOE: chrono-optimization engine",
+        status: "Concept",
+        summary:
+          "A closed-loop framework for keeping daily energy aligned with the body clock: a five-layer engine, a simulated day and a visual explainer.",
+        links: [
+          { label: "Open", href: "https://pankajlp.github.io/dcoe-chrono-optimization-engine/" },
+          { label: "Code", href: gh("pankajlp/dcoe-chrono-optimization-engine") },
+        ],
       },
       {
         title: "NordNeuron",
