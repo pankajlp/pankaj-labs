@@ -116,18 +116,18 @@ export default function Home() {
                 <li><a href="mailto:contact@nordneuron.com" aria-label="Email" className="btn btn-quiet btn-sm w-11 px-0"><Mail size={17} aria-hidden="true" /></a></li>
               </ul>
             </div>
-            <div className="lg:col-span-5 lg:col-start-8 self-end -mx-[var(--gutter)] lg:mx-0 bg-ink lg:bg-transparent px-[var(--gutter)] pt-10 lg:p-0">
-              <figure className="m-0 mx-auto w-full max-w-[340px] lg:max-w-[380px] lg:mb-14">
-                <Image
-                  src="/pankaj.jpg"
-                  alt="Pankaj Kumar"
-                  width={352}
-                  height={352}
-                  priority
-                  className="block w-full h-auto grayscale contrast-[1.05] border border-white/20"
-                />
-                <figcaption className="py-3 text-sm text-white/70">Freight analytics, then AI systems.</figcaption>
-              </figure>
+            {/* Cut-out portrait (background removed, greyscale) standing on the
+                panel's bottom edge; the mask fades the cropped shirt into the black. */}
+            <div className="lg:col-span-5 lg:col-start-8 self-end flex justify-center -mx-[var(--gutter)] lg:mx-0 bg-ink lg:bg-transparent pt-10 lg:pt-0">
+              <Image
+                src="/pankaj-cutout.png"
+                alt="Pankaj Kumar"
+                width={704}
+                height={704}
+                priority
+                sizes="(min-width: 1024px) 460px, 340px"
+                className="hero-portrait block w-[340px] lg:w-[460px] h-auto"
+              />
             </div>
           </div>
         </section>

@@ -79,3 +79,9 @@ body { text-rendering: optimizeLegibility; }
 .lane-resolve { animation: lane-resolve 520ms var(--ease-out) both; animation-delay: calc(500ms + var(--i, 0) * 260ms); }
 
 @media (prefers-reduced-motion: reduce) { .btn, .link, .nav-link, .row-link { transition: none; } .lane-resolve { animation: none; } }
+
+/* Hero portrait: fade the photo's cropped sides and bottom into the black panel. */
+.hero-portrait {
+  -webkit-mask-image: radial-gradient(ellipse 62% 78% at 50% 38%, #000 62%, transparent 100%);
+  mask-image: radial-gradient(ellipse 62% 78% at 50% 38%, #000 62%, transparent 100%);
+}
