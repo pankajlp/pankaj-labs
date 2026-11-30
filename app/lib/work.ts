@@ -48,6 +48,13 @@ export const workGroups: WorkGroup[] = [
         links: [{ label: "Code and findings", href: gh("pankajlp/adler-replication") }],
       },
       {
+        title: "Stachl et al. (2020), PNAS",
+        status: "Holds up",
+        summary:
+          "Smartphone behaviour predicts personality. No data-processing bug, the headline numbers reproduce, and the main results survive a stricter test the paper didn't run: train on two studies, predict the third.",
+        links: [{ label: "Code and findings", href: gh("pankajlp/stachl-replication") }],
+      },
+      {
         title: "Hoppe et al. (2018), eye movements and personality",
         status: "Reproduced",
         summary:
