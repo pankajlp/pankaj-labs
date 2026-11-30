@@ -1,6 +1,7 @@
 import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
-import { FaGithub } from "react-icons/fa";
+import Image from "next/image";
+import { FaGithub, FaLinkedin } from "react-icons/fa";
+import { Mail } from "lucide-react";
 import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
 import { articles } from "./lib/insights";
@@ -10,8 +11,8 @@ type Tool = {
   title: string;
   status: string;
   description: string;
-  href?: string;
-  githubUrl?: string;
+  href: string;
+  githubUrl: string;
 };
 
 const tools: Tool[] = [
@@ -19,7 +20,7 @@ const tools: Tool[] = [
     title: "Job Application Tailor",
     status: "Live",
     description:
-      "Paste a resume and job description for an instant ATS match score, a role-tailored resume, and a ready-to-send cover letter.",
+      "Paste a resume and job description for an ATS match score, a role-tailored resume, and a ready-to-send cover letter.",
     href: "/labs/job-tailor",
     githubUrl: "https://github.com/NordNeuron/job-cockpit",
   },
@@ -27,7 +28,7 @@ const tools: Tool[] = [
     title: "Work-Visa Fit Report",
     status: "Live",
     description:
-      "Paste a resume for a personalised non-EU work-visa guide across 27 countries — each fit-rated with route, salary floor, and path to PR.",
+      "Paste a resume for a personalised non-EU work-visa guide across 27 countries, each rated with route, salary floor and path to PR.",
     href: "/labs/visa-report",
     githubUrl: "https://github.com/NordNeuron/job-cockpit",
   },
@@ -35,7 +36,7 @@ const tools: Tool[] = [
     title: "Algo Arsenal",
     status: "Live",
     description:
-      "A gamified way to learn data structures and algorithms: 20 patterns with animated visualizers, 33 guided problems and a pattern-recognition trainer. Runs entirely in the browser.",
+      "Data structures and algorithms as a game: 20 patterns with animated visualisers, 33 guided problems and a pattern-recognition trainer.",
     href: "https://pankajlp.github.io/algo-arsenal/",
     githubUrl: "https://github.com/pankajlp/algo-arsenal",
   },
@@ -43,15 +44,14 @@ const tools: Tool[] = [
     title: "LedgerBench",
     status: "Research",
     description:
-      "A pre-registered benchmark for how AI coding agents remember requirements across sessions. Five memory strategies, 24 tasks, 60 frozen runs.",
+      "A pre-registered benchmark for how AI coding agents remember requirements across sessions: five memory strategies, 24 tasks, 60 frozen runs.",
     href: "/insights/when-agents-cant-forget",
     githubUrl: "https://github.com/NordNeuron/ledgerbench",
   },
   {
     title: "NexConvert",
     status: "Utility",
-    description:
-      "Converts Clash proxy settings (.yaml) into Sing-box compatible formats (.json) with a web dashboard.",
+    description: "Converts Clash proxy settings (.yaml) into Sing-box formats (.json) with a web dashboard.",
     href: "https://convert.nordneuron.com",
     githubUrl: "https://github.com/NordNeuron/nexconvert-tool",
   },
@@ -59,13 +59,15 @@ const tools: Tool[] = [
     title: "Folder Flow",
     status: "Utility",
     description:
-      "A client-side app for organising local file directories, with a visual tree preview of the new hierarchy before anything moves.",
+      "A client-side app for organising local folders, with a visual tree preview of the new hierarchy before anything moves.",
     href: "https://flow.nordneuron.com",
     githubUrl: "https://github.com/NordNeuron/folder-organizer",
   },
 ];
 
 const isExternal = (href: string) => href.startsWith("http");
+const external = (href: string) =>
+  isExternal(href) ? { target: "_blank", rel: "noopener noreferrer" } : {};
 
 // Four highlights from /work, one per kind of work.
 const HIGHLIGHTS = [
@@ -79,120 +81,158 @@ const highlights = workGroups
   .filter((item) => HIGHLIGHTS.includes(item.title))
   .sort((a, b) => HIGHLIGHTS.indexOf(a.title) - HIGHLIGHTS.indexOf(b.title));
 
-export default function Home() {
-  return (
-    <main className="min-h-screen bg-[#0c0b0a] text-[#efe9df] overflow-hidden">
-      <Navbar />
+const projectCount = workGroups.reduce((n, g) => n + g.items.length, 0);
 
-      <div className="max-w-6xl mx-auto px-6 pt-40 pb-28">
-        {/* Intro */}
-        <section className="max-w-3xl">
-          <h1 className="text-4xl md:text-6xl font-bold font-syne tracking-tight text-[#f2ede3] leading-[1.02]">
-            Research, builds
-            <br />
-            <span className="text-[#c8a86b]">and writing.</span>
-          </h1>
-          <p className="mt-8 text-[#a89f8f] text-base md:text-lg leading-relaxed font-light max-w-2xl">
-            I&apos;m Pankaj, a data scientist working on freight and supply-chain AI. My company work
-            lives at{" "}
-            <a href="https://nordneuron.com" className="text-[#c8a86b] hover:text-[#d8bd86]">
-              NordNeuron
-            </a>
-            . This is everything else: research that rechecks published studies, AI I run on my own
-            machine, free tools and courses, and essays on AI agents and how they get used.
-          </p>
+export default function Home() {
+  const [lead, ...rest] = articles.slice(0, 3);
+  return (
+    <>
+      <Navbar />
+      <main id="main" className="bg-paper text-ink">
+        {/* Hero after the Figma portfolio: name on the left, photo in a black
+            panel cut on a diagonal. On phones the panel sits under the text. */}
+        <section className="relative overflow-hidden border-b border-rule pt-[var(--nav-h)]">
+          <div
+            aria-hidden="true"
+            className="hidden lg:block absolute top-[var(--nav-h)] right-0 bottom-0 w-[44%] bg-ink [clip-path:polygon(24%_0,100%_0,100%_100%,0_100%)]"
+          />
+          <div className="wrap relative grid grid-cols-1 gap-y-10 lg:grid-cols-12 lg:min-h-[600px]">
+            <div className="lg:col-span-6 self-center py-14 md:py-20">
+              <p className="m-0 text-lg text-ink-2">Hi, I&apos;m</p>
+              <h1 className="mt-1 max-w-none text-[length:clamp(3rem,4.5vw+1rem,5.5rem)] leading-[0.98]">Pankaj Kumar</h1>
+              <p className="mt-4 m-0 text-lg font-semibold text-ink">Data scientist working on freight AI, research and local AI.</p>
+              <p className="lead mt-5 text-ink-2">
+                My company work lives at <a href="https://nordneuron.com" className="link">NordNeuron</a>. This is
+                everything else: research that rechecks published studies, AI I run on my own machine, free tools and
+                courses, and essays on AI agents.
+              </p>
+              <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+                <Link href="/work" className="btn">See all {projectCount} projects</Link>
+                <a href="#contact" className="btn btn-quiet">Get in touch</a>
+              </div>
+              <ul className="mt-8 m-0 p-0 list-none flex gap-2">
+                <li><a href="https://github.com/pankajlp" target="_blank" rel="noopener noreferrer" aria-label="GitHub" className="btn btn-quiet btn-sm w-11 px-0"><FaGithub size={17} aria-hidden="true" /></a></li>
+                <li><a href="https://www.linkedin.com/company/nordneuron/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" className="btn btn-quiet btn-sm w-11 px-0"><FaLinkedin size={17} aria-hidden="true" /></a></li>
+                <li><a href="mailto:contact@nordneuron.com" aria-label="Email" className="btn btn-quiet btn-sm w-11 px-0"><Mail size={17} aria-hidden="true" /></a></li>
+              </ul>
+            </div>
+            <div className="lg:col-span-5 lg:col-start-8 self-end -mx-[var(--gutter)] lg:mx-0 bg-ink lg:bg-transparent px-[var(--gutter)] pt-10 lg:p-0">
+              <figure className="m-0 mx-auto w-full max-w-[340px] lg:max-w-[380px] lg:mb-14">
+                <Image
+                  src="/pankaj.jpg"
+                  alt="Pankaj Kumar"
+                  width={352}
+                  height={352}
+                  priority
+                  className="block w-full h-auto grayscale contrast-[1.05] border border-white/20"
+                />
+                <figcaption className="py-3 text-sm text-white/70">Freight analytics, then AI systems.</figcaption>
+              </figure>
+            </div>
+          </div>
         </section>
 
         {/* Selected work */}
-        <section className="mt-28">
-          <div className="flex items-end justify-between mb-8">
-            <h2 className="text-[11px] font-syne uppercase tracking-[0.3em] text-[#8a8175]">Selected work</h2>
-            <Link href="/work" className="font-mono text-[11px] uppercase tracking-widest text-[#a89f8f] hover:text-[#c8a86b]">
-              All work →
-            </Link>
-          </div>
-          <div className="grid md:grid-cols-2 gap-6">
-            {highlights.map((item) => (
-              <Link
-                key={item.title}
-                href={item.links[0].href}
-                target={isExternal(item.links[0].href) ? "_blank" : undefined}
-                rel={isExternal(item.links[0].href) ? "noopener noreferrer" : undefined}
-                className="group rounded-3xl border border-white/10 bg-white/[0.03] p-8 hover:border-[#c8a86b]/40 transition-colors duration-300"
-              >
-                <div className="text-[#c8a86b] font-syne text-[10px] uppercase tracking-widest">{item.group}</div>
-                <h3 className="mt-4 text-xl font-bold font-syne tracking-tight text-[#f2ede3] group-hover:text-[#c8a86b] transition-colors duration-300">{item.title}</h3>
-                <p className="mt-3 text-[#8a8175] text-sm font-light leading-relaxed">{item.summary}</p>
-              </Link>
-            ))}
+        <section className="section">
+          <div className="wrap">
+            <div className="grid grid-cols-1 gap-x-[var(--gap-columns)] gap-y-4 md:grid-cols-12 md:items-end mb-12">
+              <h2 className="md:col-span-6">Selected work</h2>
+              <p className="lead text-ink-2 md:col-span-5 md:col-start-8">
+                One from each kind of work. The <Link href="/work" className="link">Work page</Link> has the rest.
+              </p>
+            </div>
+            <div className="rows">
+              {highlights.map((item) => (
+                <Link key={item.title} href={item.links[0].href} {...external(item.links[0].href)} className="row-link">
+                  <div>
+                    <h3 className="text-2xl md:text-3xl">{item.title}</h3>
+                    <p className="meta mt-2 m-0">{item.group}</p>
+                  </div>
+                  <p className="text-ink-2 m-0 max-w-[60ch]">{item.summary}</p>
+                </Link>
+              ))}
+            </div>
           </div>
         </section>
 
         {/* Tools */}
-        <section id="tools" className="mt-28 scroll-mt-28">
-          <h2 className="text-[11px] font-syne uppercase tracking-[0.3em] text-[#8a8175] mb-8">Tools &amp; projects</h2>
-          <div className="grid md:grid-cols-2 gap-6">
-            {tools.map((tool) => (
-              <div
-                key={tool.title}
-                className="rounded-3xl border border-white/10 bg-white/[0.03] p-8 flex flex-col justify-between"
-              >
-                <div>
-                  <div className="text-[#c8a86b] font-syne text-[10px] uppercase tracking-widest">{tool.status}</div>
-                  <h3 className="mt-4 text-2xl font-bold font-syne tracking-tight text-[#f2ede3]">{tool.title}</h3>
-                  <p className="mt-3 text-[#8a8175] text-sm font-light leading-relaxed">{tool.description}</p>
-                </div>
-                <div className="mt-8 flex items-center gap-6 font-mono text-[11px] uppercase tracking-widest">
-                  {tool.href && (
-                    <Link
-                      href={tool.href}
-                      target={isExternal(tool.href) ? "_blank" : undefined}
-                      rel={isExternal(tool.href) ? "noopener noreferrer" : undefined}
-                      className="inline-flex items-center gap-1.5 text-[#f2ede3] hover:text-[#c8a86b]"
-                    >
-                      Open <ArrowUpRight size={14} />
-                    </Link>
-                  )}
-                  {tool.githubUrl && (
-                    <a
-                      href={tool.githubUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 text-[#8a8175] hover:text-[#f2ede3]"
-                    >
-                      <FaGithub size={13} /> GitHub
+        <section id="tools" className="section band scroll-mt-[var(--nav-h)]">
+          <div className="wrap grid grid-cols-1 gap-x-[var(--gap-columns)] gap-y-10 lg:grid-cols-12">
+            <div className="lg:col-span-4">
+              <h2>Free tools</h2>
+              <p className="lead text-ink-2 mt-5">Small things I built because I needed them. All free, all open source.</p>
+            </div>
+            <ul className="rows lg:col-span-8 m-0 p-0 list-none">
+              {tools.map((tool) => (
+                <li key={tool.title} className="py-7">
+                  <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+                    <h3>{tool.title}</h3>
+                    <p className="meta m-0">{tool.status}</p>
+                  </div>
+                  <p className="text-ink-2 mt-2 m-0 max-w-[60ch]">{tool.description}</p>
+                  <div className="mt-3 flex flex-wrap gap-x-5 gap-y-1">
+                    <Link href={tool.href} {...external(tool.href)} className="link">Open</Link>
+                    <a href={tool.githubUrl} target="_blank" rel="noopener noreferrer" className="link inline-flex items-center gap-1.5">
+                      <FaGithub size={13} aria-hidden="true" /> Code
                     </a>
-                  )}
-                </div>
-              </div>
-            ))}
+                  </div>
+                </li>
+              ))}
+            </ul>
           </div>
         </section>
 
-        {/* Writing */}
-        <section className="mt-28">
-          <div className="flex items-end justify-between mb-8">
-            <h2 className="text-[11px] font-syne uppercase tracking-[0.3em] text-[#8a8175]">Latest writing</h2>
-            <Link href="/insights" className="font-mono text-[11px] uppercase tracking-widest text-[#a89f8f] hover:text-[#c8a86b]">
-              All {articles.length} essays →
-            </Link>
-          </div>
-          <div className="divide-y divide-white/10 border-y border-white/10">
-            {articles.slice(0, 5).map((article) => (
-              <Link key={article.href} href={article.href} className="group block py-6">
-                <div className="text-[12px] text-[#8a8175]">
-                  {article.category} · {article.meta}
-                </div>
-                <h3 className="mt-1.5 text-lg md:text-xl font-syne font-bold tracking-tight text-[#f2ede3] group-hover:text-[#c8a86b] transition-colors duration-300">
-                  {article.title}
-                </h3>
+        {/* Latest writing, laid out like nordneuron.com's insights block */}
+        <section className="section">
+          <div className="wrap">
+            <div className="flex flex-wrap items-end justify-between gap-6 mb-12">
+              <h2>Latest writing</h2>
+              <Link href="/insights" className="link">All {articles.length} essays</Link>
+            </div>
+            <div className="grid grid-cols-1 gap-[var(--gap-columns)] lg:grid-cols-12">
+              <Link href={lead.href} className="group lg:col-span-7 block border-t border-rule-2 pt-6">
+                <h3 className="text-3xl md:text-4xl max-w-[22ch] transition-colors duration-200 group-hover:text-accent">{lead.title}</h3>
+                <p className="text-ink-2 mt-5 m-0 max-w-[60ch]">{lead.description}</p>
+                <p className="meta mt-5 m-0">{`${lead.category}, ${lead.meta}`}</p>
               </Link>
-            ))}
+              <div className="lg:col-span-5 grid content-start">
+                {rest.map((article) => (
+                  <Link key={article.href} href={article.href} className="group block border-t border-rule-2 pt-6 pb-8">
+                    <h3 className="transition-colors duration-200 group-hover:text-accent">{article.title}</h3>
+                    <p className="text-ink-2 text-sm mt-3 m-0 line-clamp-3">{article.description}</p>
+                    <p className="meta mt-3 m-0">{`${article.category}, ${article.meta}`}</p>
+                  </Link>
+                ))}
+              </div>
+            </div>
           </div>
         </section>
-      </div>
 
+        {/* Contact, after the Figma portfolio's closing section */}
+        <section id="contact" className="section-l steel scroll-mt-[var(--nav-h)]">
+          <div className="wrap grid grid-cols-1 gap-x-[var(--gap-columns)] gap-y-10 lg:grid-cols-12 lg:items-end">
+            <div className="lg:col-span-7">
+              <h2 className="text-[length:var(--text-display)] leading-none max-w-[14ch]">Get in touch.</h2>
+              <p className="lead text-ink-2 mt-6">
+                A question about one of the studies, a tool you want to use, or something to build together. Email
+                reaches me fastest. Pricing freight RFQs? Try the{" "}
+                <a href="https://nordneuron.com/rfq" className="link">free NordNeuron pilot</a>.
+              </p>
+            </div>
+            <div className="lg:col-span-4 lg:col-start-9 grid gap-6 justify-items-start">
+              <a href="mailto:contact@nordneuron.com" className="btn">
+                <Mail size={16} aria-hidden="true" /> Email me
+              </a>
+              <ul className="m-0 p-0 list-none grid gap-1">
+                <li><a href="mailto:contact@nordneuron.com" className="link">contact@nordneuron.com</a></li>
+                <li><a href="https://github.com/pankajlp" target="_blank" rel="noopener noreferrer" className="link inline-flex items-center gap-2"><FaGithub size={14} aria-hidden="true" />GitHub</a></li>
+                <li><a href="https://www.linkedin.com/company/nordneuron/" target="_blank" rel="noopener noreferrer" className="link inline-flex items-center gap-2"><FaLinkedin size={14} aria-hidden="true" />LinkedIn</a></li>
+              </ul>
+            </div>
+          </div>
+        </section>
+      </main>
       <Footer />
-    </main>
+    </>
   );
 }

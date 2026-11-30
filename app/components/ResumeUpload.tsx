@@ -37,17 +37,17 @@ export default function ResumeUpload({
   }
 
   return (
-    <div className="rounded-2xl border border-dashed border-stone-300 bg-white/60 px-5 py-4">
+    <div className="rounded-card border border-dashed border-rule-2 bg-paper-2 px-5 py-4">
       <div className="flex flex-wrap items-center gap-3">
         <button
           type="button"
           onClick={() => inputRef.current?.click()}
           disabled={status.kind === "loading"}
-          className="inline-flex items-center px-5 py-2.5 rounded-full bg-stone-900 text-white font-syne text-[10px] uppercase tracking-widest hover:bg-black transition-all disabled:opacity-50"
+          className="btn btn-sm"
         >
           {status.kind === "loading" ? "Reading…" : "Upload PDF / DOCX / TXT"}
         </button>
-        <span className="text-stone-400 text-sm">or paste your resume below</span>
+        <span className="text-muted text-sm">or paste your resume below</span>
         <input
           ref={inputRef}
           type="file"
@@ -67,7 +67,7 @@ export default function ResumeUpload({
               ? "text-red-600"
               : status.kind === "done"
               ? "text-emerald-700"
-              : "text-stone-500"
+              : "text-muted"
           }`}
         >
           {status.msg}

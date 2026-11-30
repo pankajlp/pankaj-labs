@@ -1,5 +1,7 @@
 "use client";
 import { useEffect, useState } from "react";
+import Navbar from "../../components/Navbar";
+import Footer from "../../components/Footer";
 
 export default function ArticlePage() {
   const [scrollProgress, setScrollProgress] = useState(0);
@@ -19,52 +21,36 @@ export default function ArticlePage() {
   }, []);
 
   return (
-    <main className="min-h-screen bg-[#0c0b0a] text-[#efe9df]">
+    <>
+    <main id="main" className="min-h-screen bg-paper text-ink pt-[var(--nav-h)]">
       {/* Scroll Progress Bar */}
-      <div className="fixed top-0 left-0 w-full h-[3px] bg-white/10 z-[200]">
+      <div className="fixed top-[var(--nav-h)] left-0 w-full h-[3px] bg-paper-3 z-[200]">
         <div
-          className="h-full bg-[#c8a86b] text-[#171310] transition-all duration-150"
+          className="h-full bg-signal text-signal-ink transition-all duration-150"
           style={{ width: `${scrollProgress}%` }}
         />
       </div>
-
-      {/* Clean Navigation Bar */}
-      <nav className="sticky top-0 z-50 bg-[#0c0b0a]/85 backdrop-blur-md border-b border-white/10 px-6 py-5">
-        <div className="max-w-4xl mx-auto flex items-center justify-between">
-          <a href="/" className="flex items-center gap-3 shrink-0">
-            <div className="w-2.5 h-2.5 rounded-full bg-[#c8a86b] text-[#171310] shadow-[0_0_8px_rgba(120, 113, 108,0.3)]" />
-            <span className="text-[17px] font-bold tracking-tight font-serif text-[#f2ede3]">
-              Pankaj Kumar
-            </span>
-          </a>
-          <a
-            href="/insights"
-            className="text-sm font-medium text-[#a89f8f] hover:text-[#f2ede3] transition-colors duration-300 flex items-center gap-1.5"
-          >
-            <span>←</span> Back to Insights
-          </a>
-        </div>
-      </nav>
+      <Navbar />
 
       {/* Article */}
       <article className="max-w-3xl mx-auto px-6 py-20">
         {/* Tag */}
-        <div className="inline-flex items-center px-3 py-1 rounded-full bg-white/[0.06] text-[#f2ede3] border border-white/10 text-[11px] uppercase tracking-[0.08em] mb-8 font-medium">
+        <div className="inline-flex items-center px-3 py-1 rounded-full bg-paper-3 text-ink border border-rule text-xs mb-8 font-medium">
           AI Economics
         </div>
 
         {/* Title */}
-        <h1 className="text-[36px] md:text-[46px] leading-[1.1] tracking-[-0.03em] font-serif text-[#efe9df]">
+        <h1 className="text-[36px] md:text-[46px] leading-[1.1] tracking-[-0.03em] font-display text-ink">
           Are We the Horse or the Cart? Employment After AI&apos;s Exponential Curve
         </h1>
 
         {/* Subtitle */}
-        <p className="mt-6 text-[19px] leading-[1.7] text-[#8a8175] italic">
+        <p className="mt-6 text-[19px] leading-[1.7] text-muted italic">
           The last time a general-purpose technology arrived this fast, it displaced an entire species of worker inside a single generation. Whether AI does the same to us turns on one question the optimists and the doomers are quietly asking in different words.
         </p>
 
         {/* Meta */}
-        <div className="mt-8 pb-10 border-b border-white/10 text-[13px] text-[#8a8175] flex items-center gap-3 flex-wrap">
+        <div className="mt-8 pb-10 border-b border-rule text-sm text-muted flex items-center gap-3 flex-wrap">
           <span>Pankaj Kumar</span>
           <span>•</span>
           <span>September 2026</span>
@@ -73,7 +59,7 @@ export default function ArticlePage() {
         </div>
 
         {/* Intro */}
-        <section className="mt-14 space-y-7 text-[18px] leading-[2] text-[#efe9df]">
+        <section className="mt-14 space-y-7 text-[18px] leading-[2] text-ink">
           <p>
             Every wave of automation for two centuries has been met with the same reassurance, and the reassurance has mostly been right: technology destroys particular jobs but creates more than it removes, because it makes human labor more valuable, not less. The weavers who smashed the looms were wrong about the aggregate. The clerks displaced by the spreadsheet mostly moved up into work the spreadsheet created. This is the strongest pattern in the economic history of technology, and it is the reason serious economists roll their eyes at each new round of &quot;this time is different.&quot;
           </p>
@@ -89,11 +75,11 @@ export default function ArticlePage() {
 
         {/* Section 1 */}
         <section className="mt-20">
-          <h2 className="text-[28px] leading-[1.2] tracking-[-0.02em] font-serif text-[#efe9df]">
+          <h2 className="text-[28px] leading-[1.2] tracking-[-0.02em] font-display text-ink">
             What actually happened when the cart became the car
           </h2>
 
-          <div className="mt-8 space-y-7 text-[18px] leading-[2] text-[#efe9df]">
+          <div className="mt-8 space-y-7 text-[18px] leading-[2] text-ink">
             <p>
               The transition is worth getting right, because it is usually told as a myth. The famous story — that 1890s cities were forecast to drown under nine feet of horse manure by the 1930s, and the automobile arrived just in time — is largely apocryphal; the specific prediction has never been reliably sourced. But the underlying strain was real. A city like New York ran on well over a hundred thousand horses, each producing tens of pounds of manure a day, and ever more farmland was being turned over to feeding them instead of feeding people. The horse economy was hitting real limits when the alternative appeared.
             </p>
@@ -110,11 +96,11 @@ export default function ArticlePage() {
 
         {/* Section 2 */}
         <section className="mt-20">
-          <h2 className="text-[28px] leading-[1.2] tracking-[-0.02em] font-serif text-[#efe9df]">
+          <h2 className="text-[28px] leading-[1.2] tracking-[-0.02em] font-display text-ink">
             The horse is the analogy nobody wants to be
           </h2>
 
-          <div className="mt-8 space-y-7 text-[18px] leading-[2] text-[#efe9df]">
+          <div className="mt-8 space-y-7 text-[18px] leading-[2] text-ink">
             <p>
               Why did humans get promoted and horses get retired by the same machine? Because the car replaced the horse&apos;s <em>entire</em> economic function — pulling and carrying — while it only replaced <em>part</em> of the human&apos;s. The car still needed a human to drive it, fix it, build it, route it, sell it, and finance it. Human labor moved up the stack to the tasks the machine could not yet do; the horse had no higher stack to move up to. Its one marketable capability had a superior substitute, and it possessed nothing else to sell.
             </p>
@@ -131,11 +117,11 @@ export default function ArticlePage() {
 
         {/* Section 3 */}
         <section className="mt-20">
-          <h2 className="text-[28px] leading-[1.2] tracking-[-0.02em] font-serif text-[#efe9df]">
+          <h2 className="text-[28px] leading-[1.2] tracking-[-0.02em] font-display text-ink">
             Musk&apos;s answer: assume we are the horse, and pay everyone
           </h2>
 
-          <div className="mt-8 space-y-7 text-[18px] leading-[2] text-[#efe9df]">
+          <div className="mt-8 space-y-7 text-[18px] leading-[2] text-ink">
             <p>
               Elon Musk has taken the pessimistic premise and tried to route around it to a utopian conclusion. His position, stated repeatedly through 2025 and 2026, is that AI and robotics will make paid work essentially optional within ten to twenty years, and that the answer is not to protect jobs but to detach income from them. He calls it &quot;universal high income&quot; — deliberately not <em>basic</em> income — arguing that an economy where machines produce goods and services faster than money is printed can afford to make everyone materially comfortable, and that people will one day not need to save at all. The post where he laid this out drew tens of millions of views, which says something about how much appetite there is for a version of the horse scenario that ends well.
             </p>
@@ -152,11 +138,11 @@ export default function ArticlePage() {
 
         {/* Section 4 */}
         <section className="mt-20">
-          <h2 className="text-[28px] leading-[1.2] tracking-[-0.02em] font-serif text-[#efe9df]">
+          <h2 className="text-[28px] leading-[1.2] tracking-[-0.02em] font-display text-ink">
             The serious forecasters disagree with each other by 20x
           </h2>
 
-          <div className="mt-8 space-y-7 text-[18px] leading-[2] text-[#efe9df]">
+          <div className="mt-8 space-y-7 text-[18px] leading-[2] text-ink">
             <p>
               Step from Musk to the professional forecasters and the striking thing is not that they disagree with him — it is how violently they disagree with <em>each other</em>. Dario Amodei, Anthropic&apos;s CEO, spent 2025 warning that AI could eliminate as much as half of entry-level white-collar work within a few years and push U.S. unemployment to 10–20%, in what he said could &quot;feel like a depression&quot;; by 2026 he was noticeably reframing the story from jobs vanishing toward jobs transforming and multiplying. Geoffrey Hinton expects heavy automation of routine cognitive work by the late 2020s and early 2030s, with the gains flowing to a minority and inequality widening. Against them, Goldman Sachs models AI adoption as gradual — the way every prior general-purpose technology actually diffused — and the World Economic Forum&apos;s 2025 Future of Jobs report, surveying employers of some 14 million workers, projects 92 million roles displaced by 2030 against 170 million created, a net gain of 78 million.
             </p>
@@ -172,7 +158,7 @@ export default function ArticlePage() {
         </section>
 
         {/* Spectrum diagram */}
-        <figure className="mt-16 rounded-2xl border border-white/10 bg-white/[0.02] p-5 md:p-7">
+        <figure className="mt-16 rounded-card border border-rule bg-paper-2 p-5 md:p-7">
           <svg
             viewBox="0 0 680 210"
             role="img"
@@ -182,59 +168,59 @@ export default function ArticlePage() {
           >
             <defs>
               <linearGradient id="spec" gradientUnits="userSpaceOnUse" x1="40" y1="0" x2="640" y2="0">
-                <stop offset="0" stopColor="#3a352c" />
-                <stop offset="1" stopColor="#c8a86b" />
+                <stop offset="0" stopColor="var(--color-rule-2)" />
+                <stop offset="1" stopColor="var(--color-accent)" />
               </linearGradient>
             </defs>
 
             {/* axis */}
             <line x1="40" y1="150" x2="640" y2="150" stroke="url(#spec)" strokeWidth="3" />
-            <text x="40" y="178" fill="#8a8175" fontSize="11">Gradual · net-positive</text>
-            <text x="640" y="178" fill="#d8bd86" fontSize="11" textAnchor="end">Rapid · work-displacing</text>
+            <text x="40" y="178" fill="var(--color-muted)" fontSize="11">Gradual · net-positive</text>
+            <text x="640" y="178" fill="var(--color-accent)" fontSize="11" textAnchor="end">Rapid · work-displacing</text>
 
             {/* markers: connector + dot + name + note */}
             {/* Goldman @120 (upper) */}
-            <line x1="120" y1="150" x2="120" y2="86" stroke="#34302a" strokeWidth="1" />
-            <circle cx="120" cy="150" r="4.5" fill="#c8a86b" />
-            <text x="120" y="72" fill="#e7e0d2" fontSize="12" textAnchor="middle" fontWeight="600">Goldman</text>
-            <text x="120" y="86" fill="#8a8175" fontSize="10" textAnchor="middle">gradual</text>
+            <line x1="120" y1="150" x2="120" y2="86" stroke="var(--color-rule-2)" strokeWidth="1" />
+            <circle cx="120" cy="150" r="4.5" fill="var(--color-accent)" />
+            <text x="120" y="72" fill="var(--color-ink)" fontSize="12" textAnchor="middle" fontWeight="600">Goldman</text>
+            <text x="120" y="86" fill="var(--color-muted)" fontSize="10" textAnchor="middle">gradual</text>
 
             {/* WEF @225 (lower) */}
-            <line x1="225" y1="150" x2="225" y2="116" stroke="#34302a" strokeWidth="1" />
-            <circle cx="225" cy="150" r="4.5" fill="#c8a86b" />
-            <text x="225" y="112" fill="#e7e0d2" fontSize="12" textAnchor="middle" fontWeight="600">WEF</text>
-            <text x="225" y="126" fill="#8a8175" fontSize="10" textAnchor="middle">net +78M by 2030</text>
+            <line x1="225" y1="150" x2="225" y2="116" stroke="var(--color-rule-2)" strokeWidth="1" />
+            <circle cx="225" cy="150" r="4.5" fill="var(--color-accent)" />
+            <text x="225" y="112" fill="var(--color-ink)" fontSize="12" textAnchor="middle" fontWeight="600">WEF</text>
+            <text x="225" y="126" fill="var(--color-muted)" fontSize="10" textAnchor="middle">net +78M by 2030</text>
 
             {/* Hinton @430 (upper) */}
-            <line x1="430" y1="150" x2="430" y2="86" stroke="#34302a" strokeWidth="1" />
-            <circle cx="430" cy="150" r="4.5" fill="#c8a86b" />
-            <text x="430" y="72" fill="#e7e0d2" fontSize="12" textAnchor="middle" fontWeight="600">Hinton</text>
-            <text x="430" y="86" fill="#8a8175" fontSize="10" textAnchor="middle">disruptive</text>
+            <line x1="430" y1="150" x2="430" y2="86" stroke="var(--color-rule-2)" strokeWidth="1" />
+            <circle cx="430" cy="150" r="4.5" fill="var(--color-accent)" />
+            <text x="430" y="72" fill="var(--color-ink)" fontSize="12" textAnchor="middle" fontWeight="600">Hinton</text>
+            <text x="430" y="86" fill="var(--color-muted)" fontSize="10" textAnchor="middle">disruptive</text>
 
             {/* Amodei @515 (lower) */}
-            <line x1="515" y1="150" x2="515" y2="116" stroke="#34302a" strokeWidth="1" />
-            <circle cx="515" cy="150" r="4.5" fill="#c8a86b" />
-            <text x="515" y="112" fill="#e7e0d2" fontSize="12" textAnchor="middle" fontWeight="600">Amodei</text>
-            <text x="515" y="126" fill="#8a8175" fontSize="10" textAnchor="middle">~50% entry-level</text>
+            <line x1="515" y1="150" x2="515" y2="116" stroke="var(--color-rule-2)" strokeWidth="1" />
+            <circle cx="515" cy="150" r="4.5" fill="var(--color-accent)" />
+            <text x="515" y="112" fill="var(--color-ink)" fontSize="12" textAnchor="middle" fontWeight="600">Amodei</text>
+            <text x="515" y="126" fill="var(--color-muted)" fontSize="10" textAnchor="middle">~50% entry-level</text>
 
             {/* Musk @605 (upper) */}
-            <line x1="605" y1="150" x2="605" y2="86" stroke="#34302a" strokeWidth="1" />
-            <circle cx="605" cy="150" r="4.5" fill="#c8a86b" />
-            <text x="605" y="72" fill="#e7e0d2" fontSize="12" textAnchor="middle" fontWeight="600">Musk</text>
-            <text x="605" y="86" fill="#8a8175" fontSize="10" textAnchor="middle">work optional</text>
+            <line x1="605" y1="150" x2="605" y2="86" stroke="var(--color-rule-2)" strokeWidth="1" />
+            <circle cx="605" cy="150" r="4.5" fill="var(--color-accent)" />
+            <text x="605" y="72" fill="var(--color-ink)" fontSize="12" textAnchor="middle" fontWeight="600">Musk</text>
+            <text x="605" y="86" fill="var(--color-muted)" fontSize="10" textAnchor="middle">work optional</text>
           </svg>
-          <figcaption className="mt-5 text-[13px] leading-[1.7] text-[#8a8175] italic">
+          <figcaption className="mt-5 text-sm leading-[1.7] text-muted italic">
             A schematic of stated 2025–26 positions, not a quantified index. Note that Musk and Amodei sit near each other on <em>how much</em> displacement they expect while disagreeing entirely on the remedy — universal income versus reskilling and new-role creation. The width of this line is the real story: the professionals do not agree on the speed, and the speed is what decides whether the transition feels like progress or like a crisis.
           </figcaption>
         </figure>
 
         {/* Section 5 */}
         <section className="mt-20">
-          <h2 className="text-[28px] leading-[1.2] tracking-[-0.02em] font-serif text-[#efe9df]">
+          <h2 className="text-[28px] leading-[1.2] tracking-[-0.02em] font-display text-ink">
             What to do while the question is still open
           </h2>
 
-          <div className="mt-8 space-y-7 text-[18px] leading-[2] text-[#efe9df]">
+          <div className="mt-8 space-y-7 text-[18px] leading-[2] text-ink">
             <p>
               <strong>Bet on complementarity, not replacement — but watch the line.</strong> For now, the workers pulling ahead are the ones using AI to do more, not the ones it does without. That is the cart outcome, and it is the right thing to organize around today. The signal to watch is whether AI stops needing a human in the loop for whole categories of judgment, because that is the moment the cart argument weakens and the horse argument gains ground. Track the capability, not the rhetoric.
             </p>
@@ -254,18 +240,15 @@ export default function ArticlePage() {
         </section>
 
         {/* Divider */}
-        <div className="h-px bg-white/10 my-16" />
+        <div className="h-px bg-paper-3 my-16" />
 
         {/* Closing */}
-        <div className="border-l-[3px] border-white/10 pl-6 text-[18px] italic leading-[2] text-[#8a8175]">
+        <div className="border-l-[3px] border-rule pl-6 text-[18px] italic leading-[2] text-muted">
           Pankaj Kumar builds AI and operational intelligence systems at NordNeuron, with a focus on LLM architecture, freight analytics, and enterprise automation — including the workforce and capability planning that decides whether a team rides the transition or is ridden by it.
         </div>
       </article>
-
-      {/* Footer */}
-      <footer className="border-t border-white/10 px-6 py-10 text-center text-[13px] text-[#8a8175]">
-        © 2026 Pankaj Kumar · Enterprise AI & Logistics Intelligence
-      </footer>
     </main>
+      <Footer />
+    </>
   );
 }

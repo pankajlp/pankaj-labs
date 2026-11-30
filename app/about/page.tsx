@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
 import { FaGithub, FaLinkedin } from "react-icons/fa";
 import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
@@ -41,16 +40,13 @@ const journey = [
 
 export default function AboutPage() {
   return (
-    <main className="min-h-screen bg-[#0c0b0a] text-[#efe9df] overflow-hidden">
+    <>
       <Navbar />
-
-      <div className="max-w-6xl mx-auto px-6 pt-40 pb-28">
-        <section className="grid grid-cols-1 lg:grid-cols-[1.3fr_0.7fr] gap-16">
-          <div>
-            <h1 className="text-4xl md:text-6xl font-bold font-syne tracking-tight text-[#f2ede3] leading-[1.02]">
-              Hi, I&apos;m Pankaj.
-            </h1>
-            <div className="mt-10 space-y-6 text-[#a89f8f] text-base md:text-lg leading-relaxed font-light max-w-2xl">
+      <main id="main" className="bg-paper text-ink pt-[var(--nav-h)]">
+        <section className="wrap pt-16 pb-16 md:pt-24 md:pb-20 grid grid-cols-1 gap-x-[var(--gap-columns)] gap-y-12 lg:grid-cols-12">
+          <div className="lg:col-span-7">
+            <h1>Hi, I&apos;m Pankaj.</h1>
+            <div className="mt-8 space-y-5 text-ink-2 text-[length:var(--text-lead)] leading-[1.55] max-w-[60ch]">
               <p>
                 I&apos;m a data scientist who has spent most of my career around freight and supply chains: rate
                 sheets, RFQs, warehouse data and the reports people use to make decisions from them.
@@ -62,65 +58,62 @@ export default function AboutPage() {
                 itself.
               </p>
               <p>
-                My company work lives at{" "}
-                <a href="https://nordneuron.com" className="text-[#c8a86b] hover:text-[#d8bd86]">NordNeuron</a>,
-                where I&apos;m building RFQ pricing tools for freight forwarders. This site is everything else: free
-                tools, research experiments, and essays on AI agents and how they get used in practice.
+                My company work lives at <a href="https://nordneuron.com" className="link">NordNeuron</a>, where
+                I&apos;m building RFQ pricing tools for freight forwarders. This site is everything else: research,
+                free tools and essays on AI agents and how they get used in practice.
               </p>
             </div>
           </div>
 
-          <aside className="rounded-3xl border border-white/10 bg-white/[0.03] p-8 h-fit">
-            <h2 className="text-[11px] font-syne uppercase tracking-[0.3em] text-[#8a8175] mb-6">Background</h2>
-            <dl className="space-y-6 m-0">
+          <aside className="panel lg:col-span-4 lg:col-start-9 p-6 h-fit">
+            <h2 className="text-lg font-semibold">Background</h2>
+            <dl className="mt-4 m-0 rows">
               {background.map((item) => (
-                <div key={item.title}>
-                  <dt className="text-[#f2ede3] font-medium">{item.title}</dt>
-                  <dd className="m-0 mt-1 text-[#8a8175] text-sm">{item.detail}</dd>
+                <div key={item.title} className="py-4">
+                  <dt className="font-semibold">{item.title}</dt>
+                  <dd className="m-0 mt-1 meta">{item.detail}</dd>
                 </div>
               ))}
             </dl>
-            <div className="mt-8 pt-6 border-t border-white/10 flex flex-wrap gap-5 font-mono text-[11px] uppercase tracking-widest">
-              <a href="https://github.com/pankajlp" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 text-[#a89f8f] hover:text-[#f2ede3]">
-                <FaGithub size={13} aria-hidden="true" /> GitHub
+            <div className="mt-5 flex flex-wrap gap-5">
+              <a href="https://github.com/pankajlp" target="_blank" rel="noopener noreferrer" className="link inline-flex items-center gap-1.5">
+                <FaGithub size={14} aria-hidden="true" /> GitHub
               </a>
-              <a href="https://www.linkedin.com/company/nordneuron/" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 text-[#a89f8f] hover:text-[#f2ede3]">
-                <FaLinkedin size={13} aria-hidden="true" /> LinkedIn
+              <a href="https://www.linkedin.com/company/nordneuron/" target="_blank" rel="noopener noreferrer" className="link inline-flex items-center gap-1.5">
+                <FaLinkedin size={14} aria-hidden="true" /> LinkedIn
               </a>
             </div>
           </aside>
         </section>
 
-        <section className="mt-28">
-          <h2 className="text-[11px] font-syne uppercase tracking-[0.3em] text-[#8a8175] mb-10">How I got here</h2>
-          <ol className="space-y-10 border-l border-white/15 pl-10 m-0 list-none">
-            {journey.map((item) => (
-              <li key={item.title} className="relative">
-                <span aria-hidden="true" className="absolute -left-[46px] top-2 w-3 h-3 rounded-full bg-[#c8a86b]" />
-                <h3 className="text-2xl font-bold font-syne tracking-tight text-[#f2ede3]">{item.title}</h3>
-                <p className="mt-3 text-[#8a8175] text-base md:text-lg leading-relaxed font-light max-w-3xl">{item.description}</p>
-              </li>
-            ))}
-          </ol>
-        </section>
-
-        <section className="mt-28 border-t border-white/10 pt-14 max-w-3xl">
-          <p className="text-2xl md:text-3xl font-syne leading-snug text-[#f2ede3]">
-            I&apos;m most interested in the point where AI stops being a demo and has to work inside real
-            operations, with messy data and people who need to trust the answer.
-          </p>
-          <div className="mt-10 flex flex-wrap gap-6 font-mono text-[11px] uppercase tracking-widest">
-            <Link href="/insights" className="inline-flex items-center gap-1.5 text-[#f2ede3] hover:text-[#c8a86b]">
-              Read the writing <ArrowUpRight size={14} aria-hidden="true" />
-            </Link>
-            <Link href="/#tools" className="inline-flex items-center gap-1.5 text-[#a89f8f] hover:text-[#f2ede3]">
-              Try the tools <ArrowUpRight size={14} aria-hidden="true" />
-            </Link>
+        <section className="section band">
+          <div className="wrap">
+            <h2 className="mb-12">How I got here</h2>
+            <ol className="m-0 p-0 list-none grid grid-cols-1 gap-[var(--gap-columns)] md:grid-cols-2 lg:grid-cols-4 [counter-reset:step]">
+              {journey.map((item) => (
+                <li key={item.title} className="border-t border-rule-2 pt-6 [counter-increment:step] before:content-[counter(step)] before:block before:font-display before:text-[length:var(--text-display-s)] before:leading-none before:text-accent before:mb-5">
+                  <h3>{item.title}</h3>
+                  <p className="text-ink-2 mt-3 m-0">{item.description}</p>
+                </li>
+              ))}
+            </ol>
           </div>
         </section>
-      </div>
 
+        <section className="section">
+          <div className="wrap">
+            <p className="m-0 max-w-[40ch] font-display text-2xl md:text-3xl leading-snug text-ink">
+              I&apos;m most interested in the point where AI stops being a demo and has to work inside real
+              operations, with messy data and people who need to trust the answer.
+            </p>
+            <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+              <Link href="/work" className="btn">See the work</Link>
+              <Link href="/insights" className="btn btn-quiet">Read the writing</Link>
+            </div>
+          </div>
+        </section>
+      </main>
       <Footer />
-    </main>
+    </>
   );
 }

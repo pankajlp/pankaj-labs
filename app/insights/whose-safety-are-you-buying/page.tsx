@@ -1,5 +1,7 @@
 "use client";
 import { useEffect, useState } from "react";
+import Navbar from "../../components/Navbar";
+import Footer from "../../components/Footer";
 
 export default function ArticlePage() {
   const [scrollProgress, setScrollProgress] = useState(0);
@@ -19,53 +21,36 @@ export default function ArticlePage() {
   }, []);
 
   return (
-    <main className="min-h-screen bg-[#0c0b0a] text-[#efe9df]">
+    <>
+    <main id="main" className="min-h-screen bg-paper text-ink pt-[var(--nav-h)]">
       {/* Scroll Progress Bar */}
-      <div className="fixed top-0 left-0 w-full h-[3px] bg-white/10 z-[200]">
+      <div className="fixed top-[var(--nav-h)] left-0 w-full h-[3px] bg-paper-3 z-[200]">
         <div
-          className="h-full bg-[#c8a86b] text-[#171310] transition-all duration-150"
+          className="h-full bg-signal text-signal-ink transition-all duration-150"
           style={{ width: `${scrollProgress}%` }}
         />
       </div>
-
-      {/* Clean Navigation Bar */}
-      <nav className="sticky top-0 z-50 bg-[#0c0b0a]/85 backdrop-blur-md border-b border-white/10 px-6 py-5">
-        <div className="max-w-4xl mx-auto flex items-center justify-between">
-          <a href="/" className="flex items-center gap-3 shrink-0">
-            {/* Accent Dot */}
-            <div className="w-2.5 h-2.5 rounded-full bg-[#c8a86b] text-[#171310] shadow-[0_0_8px_rgba(120, 113, 108,0.3)]" />
-            <span className="text-[17px] font-bold tracking-tight font-serif text-[#f2ede3]">
-              Pankaj Kumar
-            </span>
-          </a>
-          <a
-            href="/insights"
-            className="text-sm font-medium text-[#a89f8f] hover:text-[#f2ede3] transition-colors duration-300 flex items-center gap-1.5"
-          >
-            <span>←</span> Back to Insights
-          </a>
-        </div>
-      </nav>
+      <Navbar />
 
       {/* Article */}
       <article className="max-w-3xl mx-auto px-6 py-20">
         {/* Tag */}
-        <div className="inline-flex items-center px-3 py-1 rounded-full bg-white/[0.06] text-[#f2ede3] border border-white/10 text-[11px] uppercase tracking-[0.08em] mb-8 font-medium">
+        <div className="inline-flex items-center px-3 py-1 rounded-full bg-paper-3 text-ink border border-rule text-xs mb-8 font-medium">
           AI Governance
         </div>
 
         {/* Title */}
-        <h1 className="text-[36px] md:text-[46px] leading-[1.1] tracking-[-0.03em] font-serif text-[#efe9df]">
+        <h1 className="text-[36px] md:text-[46px] leading-[1.1] tracking-[-0.03em] font-display text-ink">
           Whose Safety Are You Buying? Security and Governance Across the Big AI Labs
         </h1>
 
         {/* Subtitle */}
-        <p className="mt-6 text-[19px] leading-[1.7] text-[#8a8175] italic">
+        <p className="mt-6 text-[19px] leading-[1.7] text-muted italic">
           &quot;AI safety&quot; is three different questions wearing one name — the frontier-risk framework a lab imposes on itself, the access architecture it ships, and the defaults on the account you actually use. For a buyer, the last two govern your risk far more than the first.
         </p>
 
         {/* Meta */}
-        <div className="mt-8 pb-10 border-b border-white/10 text-[13px] text-[#8a8175] flex items-center gap-3 flex-wrap">
+        <div className="mt-8 pb-10 border-b border-rule text-sm text-muted flex items-center gap-3 flex-wrap">
           <span>Pankaj Kumar</span>
           <span>•</span>
           <span>September 2026</span>
@@ -74,7 +59,7 @@ export default function ArticlePage() {
         </div>
 
         {/* Intro */}
-        <section className="mt-14 space-y-7 text-[18px] leading-[2] text-[#efe9df]">
+        <section className="mt-14 space-y-7 text-[18px] leading-[2] text-ink">
           <p>
             Ask which AI provider is the &quot;safest&quot; and you will get an answer that sounds precise and means almost nothing, because the question is three questions stacked on top of each other. There is the frontier-risk governance a lab imposes on its own model development — the catastrophe-prevention machinery that makes headlines. There is the access architecture it ships — whether the model is a closed service the provider controls or an open weight anyone can run. And there is the mundane layer that actually touches your data every day: the defaults on the specific account tier you are paying for.
           </p>
@@ -90,11 +75,11 @@ export default function ArticlePage() {
 
         {/* Section 1 */}
         <section className="mt-20">
-          <h2 className="text-[28px] leading-[1.2] tracking-[-0.02em] font-serif text-[#efe9df]">
+          <h2 className="text-[28px] leading-[1.2] tracking-[-0.02em] font-display text-ink">
             Layer one: the frontier frameworks converged in shape, diverged in strictness
           </h2>
 
-          <div className="mt-8 space-y-7 text-[18px] leading-[2] text-[#efe9df]">
+          <div className="mt-8 space-y-7 text-[18px] leading-[2] text-ink">
             <p>
               Every major lab now publishes a capability-gated safety policy, and they rhyme by design. Anthropic&apos;s Responsible Scaling Policy, first published in 2023 and rewritten as version 3.0 effective February 2026, defines AI Safety Levels (ASL) and ties escalating security and deployment safeguards to capability thresholds — it activated its ASL-3 safeguards in May 2025 around CBRN and AI R&D capabilities. Google DeepMind&apos;s Frontier Safety Framework, now at v3.1 (April 2026), is built around Critical Capability Levels, with Tracked Capability Levels added to catch less-extreme risks earlier. OpenAI&apos;s Preparedness Framework (v2, April 2025) tracks catastrophic-risk categories against capability tiers. Meta replaced its 2025 Frontier AI Framework in April 2026 with a stricter Advanced AI Scaling Framework that gates release on assessed catastrophic risk.
             </p>
@@ -111,11 +96,11 @@ export default function ArticlePage() {
 
         {/* Section 2 */}
         <section className="mt-20">
-          <h2 className="text-[28px] leading-[1.2] tracking-[-0.02em] font-serif text-[#efe9df]">
+          <h2 className="text-[28px] leading-[1.2] tracking-[-0.02em] font-display text-ink">
             Layer two: the deepest fork is closed versus open weights
           </h2>
 
-          <div className="mt-8 space-y-7 text-[18px] leading-[2] text-[#efe9df]">
+          <div className="mt-8 space-y-7 text-[18px] leading-[2] text-ink">
             <p>
               The governance difference that actually changes what is possible is architectural, not policy-level. Anthropic, OpenAI, and Google ship closed models behind an API. Meta built its reputation on the opposite bet — open-weight Llama models anyone could download and run — before quietly reversing course in 2026, releasing its last open weights (Llama 4 Scout and Maverick) in April 2025 and pivoting to a closed flagship. The open frontier did not collapse so much as relocate, largely to Chinese labs whose weights now anchor the high-volume open-weight tier.
             </p>
@@ -131,62 +116,62 @@ export default function ArticlePage() {
         </section>
 
         {/* Comparison table */}
-        <figure className="mt-16 rounded-2xl border border-white/10 bg-white/[0.02] p-5 md:p-6">
+        <figure className="mt-16 rounded-card border border-rule bg-paper-2 p-5 md:p-6">
           <div className="overflow-x-auto">
-            <table className="w-full border-collapse text-left text-[13px] md:text-[14px] min-w-[640px]">
+            <table className="w-full border-collapse text-left text-sm md:text-[14px] min-w-[640px]">
               <thead>
-                <tr className="border-b border-white/15">
-                  <th className="py-3 pr-4 font-syne font-medium text-[#f2ede3] tracking-tight">Lab</th>
-                  <th className="py-3 px-4 font-syne font-medium text-[#f2ede3] tracking-tight">Frontier framework</th>
-                  <th className="py-3 px-4 font-syne font-medium text-[#f2ede3] tracking-tight">Model access</th>
-                  <th className="py-3 px-4 font-syne font-medium text-[#f2ede3] tracking-tight">Paid API / business default</th>
-                  <th className="py-3 pl-4 font-syne font-medium text-[#f2ede3] tracking-tight">Consumer default</th>
+                <tr className="border-b border-rule-2">
+                  <th className="py-3 pr-4 font-display font-medium text-ink tracking-tight">Lab</th>
+                  <th className="py-3 px-4 font-display font-medium text-ink tracking-tight">Frontier framework</th>
+                  <th className="py-3 px-4 font-display font-medium text-ink tracking-tight">Model access</th>
+                  <th className="py-3 px-4 font-display font-medium text-ink tracking-tight">Paid API / business default</th>
+                  <th className="py-3 pl-4 font-display font-medium text-ink tracking-tight">Consumer default</th>
                 </tr>
               </thead>
-              <tbody className="text-[#a89f8f] align-top">
-                <tr className="border-b border-white/[0.06]">
-                  <td className="py-4 pr-4 text-[#e7e0d2] font-medium">Anthropic</td>
+              <tbody className="text-ink-2 align-top">
+                <tr className="border-b border-rule">
+                  <td className="py-4 pr-4 text-ink font-medium">Anthropic</td>
                   <td className="py-4 px-4">Responsible Scaling Policy v3 · ASL levels</td>
                   <td className="py-4 px-4">Closed / API</td>
-                  <td className="py-4 px-4 text-[#cfc7b6]">No training by default · ZDR available</td>
+                  <td className="py-4 px-4 text-ink-2">No training by default · ZDR available</td>
                   <td className="py-4 pl-4">Opt-out (default on) · 5-yr retention if allowed</td>
                 </tr>
-                <tr className="border-b border-white/[0.06]">
-                  <td className="py-4 pr-4 text-[#e7e0d2] font-medium">OpenAI</td>
+                <tr className="border-b border-rule">
+                  <td className="py-4 pr-4 text-ink font-medium">OpenAI</td>
                   <td className="py-4 px-4">Preparedness Framework v2</td>
                   <td className="py-4 px-4">Closed / API</td>
-                  <td className="py-4 px-4 text-[#cfc7b6]">No training by default · ZDR available</td>
+                  <td className="py-4 px-4 text-ink-2">No training by default · ZDR available</td>
                   <td className="py-4 pl-4">Free ChatGPT trains by default</td>
                 </tr>
-                <tr className="border-b border-white/[0.06]">
-                  <td className="py-4 pr-4 text-[#e7e0d2] font-medium">Google DeepMind</td>
+                <tr className="border-b border-rule">
+                  <td className="py-4 pr-4 text-ink font-medium">Google DeepMind</td>
                   <td className="py-4 px-4">Frontier Safety Framework v3.1 · CCLs</td>
                   <td className="py-4 px-4">Closed / API (Vertex)</td>
-                  <td className="py-4 px-4 text-[#cfc7b6]">No training by default (Vertex)</td>
+                  <td className="py-4 px-4 text-ink-2">No training by default (Vertex)</td>
                   <td className="py-4 pl-4">Free Gemini tier trains by default</td>
                 </tr>
                 <tr>
-                  <td className="py-4 pr-4 text-[#e7e0d2] font-medium">Meta</td>
+                  <td className="py-4 pr-4 text-ink font-medium">Meta</td>
                   <td className="py-4 px-4">Advanced AI Scaling Framework (2026)</td>
                   <td className="py-4 px-4">Open weights → closed in 2026</td>
-                  <td className="py-4 px-4 text-[#cfc7b6]">Self-hosted: data stays on your infra</td>
+                  <td className="py-4 px-4 text-ink-2">Self-hosted: data stays on your infra</td>
                   <td className="py-4 pl-4">n/a (run the weights yourself)</td>
                 </tr>
               </tbody>
             </table>
           </div>
-          <figcaption className="mt-5 text-[13px] leading-[1.7] text-[#8a8175] italic">
+          <figcaption className="mt-5 text-sm leading-[1.7] text-muted italic">
             The three layers move independently. A lab&apos;s frontier framework says little about how the tier you use treats your data — and the closed-vs-open choice changes who is even in a position to govern the model. Policy details as of late 2026; verify current terms against each provider&apos;s documentation before relying on them.
           </figcaption>
         </figure>
 
         {/* Section 3 */}
         <section className="mt-20">
-          <h2 className="text-[28px] leading-[1.2] tracking-[-0.02em] font-serif text-[#efe9df]">
+          <h2 className="text-[28px] leading-[1.2] tracking-[-0.02em] font-display text-ink">
             Layer three: the defaults that actually touch your data
           </h2>
 
-          <div className="mt-8 space-y-7 text-[18px] leading-[2] text-[#efe9df]">
+          <div className="mt-8 space-y-7 text-[18px] leading-[2] text-ink">
             <p>
               This is the layer that decides your day-to-day exposure, and the dividing line that matters is not the logo on the model — it is consumer tier versus business tier. Across the major closed providers the paid, business-facing APIs converged on the same default years ago: OpenAI, Anthropic, and Google&apos;s Vertex all exclude API traffic from training by default, on free or paid, and offer zero-data-retention arrangements for eligible customers on top of the usual roughly 30-day abuse-monitoring window. If you are on a business API or enterprise agreement, the training question is largely settled in your favor regardless of which of the three you chose.
             </p>
@@ -203,11 +188,11 @@ export default function ArticlePage() {
 
         {/* Section 4 */}
         <section className="mt-20">
-          <h2 className="text-[28px] leading-[1.2] tracking-[-0.02em] font-serif text-[#efe9df]">
+          <h2 className="text-[28px] leading-[1.2] tracking-[-0.02em] font-display text-ink">
             How to choose across the three layers
           </h2>
 
-          <div className="mt-8 space-y-7 text-[18px] leading-[2] text-[#efe9df]">
+          <div className="mt-8 space-y-7 text-[18px] leading-[2] text-ink">
             <p>
               <strong>Match the question to the layer.</strong> If you are assessing systemic or reputational exposure to frontier capability, compare the frameworks — and compare them on disclosure and enforceability, not on whether they exist, since they all now do. If you are assessing operational data risk, ignore the frameworks and read the tier&apos;s data terms. Conflating the two is how a strong safety brand gets trusted with data the brand&apos;s actual product terms do not protect.
             </p>
@@ -227,18 +212,15 @@ export default function ArticlePage() {
         </section>
 
         {/* Divider */}
-        <div className="h-px bg-white/10 my-16" />
+        <div className="h-px bg-paper-3 my-16" />
 
         {/* Closing */}
-        <div className="border-l-[3px] border-white/10 pl-6 text-[18px] italic leading-[2] text-[#8a8175]">
+        <div className="border-l-[3px] border-rule pl-6 text-[18px] italic leading-[2] text-muted">
           Pankaj Kumar builds AI and operational intelligence systems at NordNeuron, with a focus on LLM architecture, freight analytics, and enterprise automation — including the vendor, tier, and access decisions that determine what your data actually carries in production.
         </div>
       </article>
-
-      {/* Footer */}
-      <footer className="border-t border-white/10 px-6 py-10 text-center text-[13px] text-[#8a8175]">
-        © 2026 Pankaj Kumar · Enterprise AI & Logistics Intelligence
-      </footer>
     </main>
+      <Footer />
+    </>
   );
 }
