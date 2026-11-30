@@ -4,6 +4,7 @@ import { FaGithub } from "react-icons/fa";
 import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
 import { articles } from "./lib/insights";
+import { workGroups } from "./lib/work";
 
 type Tool = {
   title: string;
@@ -66,6 +67,18 @@ const tools: Tool[] = [
 
 const isExternal = (href: string) => href.startsWith("http");
 
+// Four highlights from /work, one per kind of work.
+const HIGHLIGHTS = [
+  "Beck & Jackson (2022), Psychological Science",
+  "Answer-checker bias in LLM leaderboards",
+  "Yojana Sahayak",
+  "Hey Buddy",
+];
+const highlights = workGroups
+  .flatMap((group) => group.items.map((item) => ({ ...item, group: group.title })))
+  .filter((item) => HIGHLIGHTS.includes(item.title))
+  .sort((a, b) => HIGHLIGHTS.indexOf(a.title) - HIGHLIGHTS.indexOf(b.title));
+
 export default function Home() {
   return (
     <main className="min-h-screen bg-[#0c0b0a] text-[#efe9df] overflow-hidden">
@@ -75,7 +88,7 @@ export default function Home() {
         {/* Intro */}
         <section className="max-w-3xl">
           <h1 className="text-4xl md:text-6xl font-bold font-syne tracking-tight text-[#f2ede3] leading-[1.02]">
-            Tools, side projects
+            Research, builds
             <br />
             <span className="text-[#c8a86b]">and writing.</span>
           </h1>
@@ -85,9 +98,34 @@ export default function Home() {
             <a href="https://nordneuron.com" className="text-[#c8a86b] hover:text-[#d8bd86]">
               NordNeuron
             </a>
-            . This is everything else: free tools I&apos;ve built, research experiments, and essays on
-            AI agents and how they get used.
+            . This is everything else: research that rechecks published studies, AI I run on my own
+            machine, free tools and courses, and essays on AI agents and how they get used.
           </p>
+        </section>
+
+        {/* Selected work */}
+        <section className="mt-28">
+          <div className="flex items-end justify-between mb-8">
+            <h2 className="text-[11px] font-syne uppercase tracking-[0.3em] text-[#8a8175]">Selected work</h2>
+            <Link href="/work" className="font-mono text-[11px] uppercase tracking-widest text-[#a89f8f] hover:text-[#c8a86b]">
+              All work →
+            </Link>
+          </div>
+          <div className="grid md:grid-cols-2 gap-6">
+            {highlights.map((item) => (
+              <Link
+                key={item.title}
+                href={item.links[0].href}
+                target={isExternal(item.links[0].href) ? "_blank" : undefined}
+                rel={isExternal(item.links[0].href) ? "noopener noreferrer" : undefined}
+                className="group rounded-3xl border border-white/10 bg-white/[0.03] p-8 hover:border-[#c8a86b]/40 transition-colors duration-300"
+              >
+                <div className="text-[#c8a86b] font-syne text-[10px] uppercase tracking-widest">{item.group}</div>
+                <h3 className="mt-4 text-xl font-bold font-syne tracking-tight text-[#f2ede3] group-hover:text-[#c8a86b] transition-colors duration-300">{item.title}</h3>
+                <p className="mt-3 text-[#8a8175] text-sm font-light leading-relaxed">{item.summary}</p>
+              </Link>
+            ))}
+          </div>
         </section>
 
         {/* Tools */}

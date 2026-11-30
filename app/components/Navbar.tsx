@@ -1,8 +1,10 @@
 import Link from "next/link";
 
 const NAV_ITEMS = [
+  { label: "Work", href: "/work" },
   { label: "Tools", href: "/#tools" },
   { label: "Writing", href: "/insights" },
+  { label: "About", href: "/about" },
   { label: "NordNeuron", href: "https://nordneuron.com" },
 ];
 
@@ -14,7 +16,7 @@ export default function Navbar() {
           <div className="w-2.5 h-2.5 rounded-full bg-[#c8a86b]" />
           <span className="text-[17px] font-bold tracking-tight font-syne text-[#f2ede3]">Pankaj Kumar</span>
         </Link>
-        <div className="flex items-center gap-6 sm:gap-8 font-mono text-[11px] uppercase tracking-widest text-[#a89f8f]">
+        <div className="flex flex-wrap justify-end items-center gap-x-4 gap-y-2 sm:gap-8 font-mono text-[11px] uppercase tracking-widest text-[#a89f8f]">
           {NAV_ITEMS.map((item) => (
             <Link key={item.label} href={item.href} className="hover:text-[#c8a86b] transition-colors duration-300">
               {item.label}
