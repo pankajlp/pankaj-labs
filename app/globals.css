@@ -1,4 +1,4 @@
-/* Same design system as nordneuron.com (tokens.css, base.css and these components are copied from pankajlp/pankaj-portfolio; keep them in sync). */
+/* Same component system as nordneuron.com (base.css and these components are copied from pankajlp/pankaj-portfolio; keep them in sync). Colours differ: see tokens.css. */
 @import "tailwindcss";
 @import "./tokens.css";
 @import "./base.css" layer(base);
@@ -47,7 +47,7 @@ body { text-rendering: optimizeLegibility; }
   .btn-quiet:hover { background: var(--color-paper-3); border-color: var(--color-muted); }
   .btn-sm { min-height: 44px; padding: 0 var(--space-md); font-size: var(--text-sm); }
 
-  .link { color: var(--color-accent-2); font-weight: 600; text-decoration: underline; text-decoration-color: transparent; text-underline-offset: 0.2em; transition: text-decoration-color var(--dur-micro) var(--ease-out); }
+  .link { color: var(--color-accent-2); font-weight: 600; text-decoration: underline; text-decoration-color: var(--color-rule-2); text-underline-offset: 0.2em; transition: text-decoration-color var(--dur-micro) var(--ease-out); }
   .link:hover { text-decoration-color: currentColor; }
   .link:active { color: var(--color-accent); }
 
@@ -58,7 +58,7 @@ body { text-rendering: optimizeLegibility; }
 
   .panel { background: var(--color-paper-2); color: var(--color-ink); border: 1px solid var(--color-rule); border-radius: var(--radius-card); }
   /* Painted steel: re-points the tokens so anything inside reads light-on-blue. */
-  .steel { --color-paper: #2f5672; --color-paper-2: #2a4e68; --color-paper-3: #24445b; --color-ink: #ffffff; --color-ink-2: #d5e0e9; --color-muted: #bccddb; --color-rule: rgb(255 255 255 / 0.14); --color-rule-2: rgb(255 255 255 / 0.26); --color-accent: #ffd24d; --color-accent-2: #ffd24d; --color-focus: #ffd24d; background: var(--color-paper); color: var(--color-ink); border-color: transparent; }
+  .steel { --color-paper: #121212; --color-paper-2: #1c1c1c; --color-paper-3: #262626; --color-ink: #ffffff; --color-ink-2: #d6d6d6; --color-muted: #a8a8a8; --color-rule: rgb(255 255 255 / 0.14); --color-rule-2: rgb(255 255 255 / 0.28); --color-accent: #ffffff; --color-accent-2: #ffffff; --color-focus: #ffffff; --color-signal: #ffffff; --color-signal-2: #e6e6e6; --color-signal-edge: #ffffff; --color-signal-ink: #121212; background: var(--color-paper); color: var(--color-ink); border-color: transparent; }
   .steel .btn { border-color: var(--color-signal); }
   .rows > * { border-top: 1px solid var(--color-rule); }
   .rows > *:last-child { border-bottom: 1px solid var(--color-rule); }

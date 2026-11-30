@@ -1,5 +1,7 @@
 import Link from "next/link";
-import { FaGithub } from "react-icons/fa";
+import Image from "next/image";
+import { FaGithub, FaLinkedin } from "react-icons/fa";
+import { Mail } from "lucide-react";
 import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
 import { articles } from "./lib/insights";
@@ -87,20 +89,45 @@ export default function Home() {
     <>
       <Navbar />
       <main id="main" className="bg-paper text-ink">
-        {/* Hero, the same banner posture as nordneuron.com */}
-        <section className="border-b border-rule pt-[var(--nav-h)]">
-          <div className="wrap py-16 md:py-24">
-            <h1 className="max-w-[16ch] text-[length:clamp(2.75rem,3.4vw+1rem,4.5rem)] leading-[1.02]">
-              Research, builds and writing.
-            </h1>
-            <p className="lead mt-6 text-ink-2">
-              I&apos;m Pankaj, a data scientist working on freight and supply-chain AI. My company work lives at{" "}
-              <a href="https://nordneuron.com" className="link">NordNeuron</a>. This is everything else: research that
-              rechecks published studies, AI I run on my own machine, free tools and courses, and essays on AI agents.
-            </p>
-            <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-              <Link href="/work" className="btn">See all {projectCount} projects</Link>
-              <Link href="/insights" className="btn btn-quiet">Read the writing</Link>
+        {/* Hero after the Figma portfolio: name on the left, photo in a black
+            panel cut on a diagonal. On phones the panel sits under the text. */}
+        <section className="relative overflow-hidden border-b border-rule pt-[var(--nav-h)]">
+          <div
+            aria-hidden="true"
+            className="hidden lg:block absolute top-[var(--nav-h)] right-0 bottom-0 w-[44%] bg-ink [clip-path:polygon(24%_0,100%_0,100%_100%,0_100%)]"
+          />
+          <div className="wrap relative grid grid-cols-1 gap-y-10 lg:grid-cols-12 lg:min-h-[600px]">
+            <div className="lg:col-span-6 self-center py-14 md:py-20">
+              <p className="m-0 text-lg text-ink-2">Hi, I&apos;m</p>
+              <h1 className="mt-1 max-w-none text-[length:clamp(3rem,4.5vw+1rem,5.5rem)] leading-[0.98]">Pankaj Kumar</h1>
+              <p className="mt-4 m-0 text-lg font-semibold text-ink">Data scientist working on freight AI, research and local AI.</p>
+              <p className="lead mt-5 text-ink-2">
+                My company work lives at <a href="https://nordneuron.com" className="link">NordNeuron</a>. This is
+                everything else: research that rechecks published studies, AI I run on my own machine, free tools and
+                courses, and essays on AI agents.
+              </p>
+              <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+                <Link href="/work" className="btn">See all {projectCount} projects</Link>
+                <a href="#contact" className="btn btn-quiet">Get in touch</a>
+              </div>
+              <ul className="mt-8 m-0 p-0 list-none flex gap-2">
+                <li><a href="https://github.com/pankajlp" target="_blank" rel="noopener noreferrer" aria-label="GitHub" className="btn btn-quiet btn-sm w-11 px-0"><FaGithub size={17} aria-hidden="true" /></a></li>
+                <li><a href="https://www.linkedin.com/company/nordneuron/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" className="btn btn-quiet btn-sm w-11 px-0"><FaLinkedin size={17} aria-hidden="true" /></a></li>
+                <li><a href="mailto:contact@nordneuron.com" aria-label="Email" className="btn btn-quiet btn-sm w-11 px-0"><Mail size={17} aria-hidden="true" /></a></li>
+              </ul>
+            </div>
+            <div className="lg:col-span-5 lg:col-start-8 self-end -mx-[var(--gutter)] lg:mx-0 bg-ink lg:bg-transparent px-[var(--gutter)] pt-10 lg:p-0">
+              <figure className="m-0 mx-auto w-full max-w-[340px] lg:max-w-[380px] lg:mb-14">
+                <Image
+                  src="/pankaj.jpg"
+                  alt="Pankaj Kumar"
+                  width={352}
+                  height={352}
+                  priority
+                  className="block w-full h-auto grayscale contrast-[1.05] border border-white/20"
+                />
+                <figcaption className="py-3 text-sm text-white/70">Freight analytics, then AI systems.</figcaption>
+              </figure>
             </div>
           </div>
         </section>
@@ -181,20 +208,26 @@ export default function Home() {
           </div>
         </section>
 
-        {/* Closing band in painted steel, as on nordneuron.com */}
-        <section className="section-l steel">
+        {/* Contact, after the Figma portfolio's closing section */}
+        <section id="contact" className="section-l steel scroll-mt-[var(--nav-h)]">
           <div className="wrap grid grid-cols-1 gap-x-[var(--gap-columns)] gap-y-10 lg:grid-cols-12 lg:items-end">
             <div className="lg:col-span-7">
-              <h2 className="text-[length:var(--text-display)] leading-none max-w-[14ch]">Pricing freight RFQs?</h2>
+              <h2 className="text-[length:var(--text-display)] leading-none max-w-[14ch]">Get in touch.</h2>
               <p className="lead text-ink-2 mt-6">
-                My company, NordNeuron, turns messy RFQs into priced lane tables from your own rate history. The pilot is free.
+                A question about one of the studies, a tool you want to use, or something to build together. Email
+                reaches me fastest. Pricing freight RFQs? Try the{" "}
+                <a href="https://nordneuron.com/rfq" className="link">free NordNeuron pilot</a>.
               </p>
             </div>
             <div className="lg:col-span-4 lg:col-start-9 grid gap-6 justify-items-start">
-              <a href="https://nordneuron.com/rfq" className="btn">Try the free RFQ pilot</a>
-              <a href="https://github.com/pankajlp" target="_blank" rel="noopener noreferrer" className="link inline-flex items-center gap-2">
-                <FaGithub size={14} aria-hidden="true" /> All my code on GitHub
+              <a href="mailto:contact@nordneuron.com" className="btn">
+                <Mail size={16} aria-hidden="true" /> Email me
               </a>
+              <ul className="m-0 p-0 list-none grid gap-1">
+                <li><a href="mailto:contact@nordneuron.com" className="link">contact@nordneuron.com</a></li>
+                <li><a href="https://github.com/pankajlp" target="_blank" rel="noopener noreferrer" className="link inline-flex items-center gap-2"><FaGithub size={14} aria-hidden="true" />GitHub</a></li>
+                <li><a href="https://www.linkedin.com/company/nordneuron/" target="_blank" rel="noopener noreferrer" className="link inline-flex items-center gap-2"><FaLinkedin size={14} aria-hidden="true" />LinkedIn</a></li>
+              </ul>
             </div>
           </div>
         </section>
