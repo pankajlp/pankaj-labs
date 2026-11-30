@@ -80,8 +80,10 @@ body { text-rendering: optimizeLegibility; }
 
 @media (prefers-reduced-motion: reduce) { .btn, .link, .nav-link, .row-link { transition: none; } .lane-resolve { animation: none; } }
 
-/* Hero portrait: fade the photo's cropped sides and bottom into the black panel. */
-.hero-portrait {
-  -webkit-mask-image: radial-gradient(ellipse 62% 78% at 50% 38%, #000 62%, transparent 100%);
-  mask-image: radial-gradient(ellipse 62% 78% at 50% 38%, #000 62%, transparent 100%);
+/* Hero portrait: the cut-out stands on the panel's bottom edge with a clean
+   cut there; its right-hand crop falls off the page edge and only the left
+   shirt edge softens, briefly. */
+.hero-portrait-wide {
+  -webkit-mask-image: linear-gradient(to right, transparent 0, #000 7%);
+  mask-image: linear-gradient(to right, transparent 0, #000 7%);
 }

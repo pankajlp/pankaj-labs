@@ -96,6 +96,19 @@ export default function Home() {
             aria-hidden="true"
             className="hidden lg:block absolute top-[var(--nav-h)] right-0 bottom-0 w-[44%] bg-ink [clip-path:polygon(24%_0,100%_0,100%_100%,0_100%)]"
           />
+          {/* Wide screens: the portrait stands in the panel's bottom-right corner, so
+              the photo's right-hand crop falls off the page edge. */}
+          <div className="hidden lg:block absolute right-0 bottom-0 w-[min(40vw,520px)]">
+            <Image
+              src="/pankaj-cutout.png"
+              alt="Pankaj Kumar"
+              width={704}
+              height={704}
+              priority
+              sizes="520px"
+              className="hero-portrait-wide block w-full h-auto"
+            />
+          </div>
           <div className="wrap relative grid grid-cols-1 gap-y-10 lg:grid-cols-12 lg:min-h-[600px]">
             <div className="lg:col-span-6 self-center py-14 md:py-20">
               <p className="m-0 text-lg text-ink-2">Hi, I&apos;m</p>
@@ -116,17 +129,16 @@ export default function Home() {
                 <li><a href="mailto:contact@nordneuron.com" aria-label="Email" className="btn btn-quiet btn-sm w-11 px-0"><Mail size={17} aria-hidden="true" /></a></li>
               </ul>
             </div>
-            {/* Cut-out portrait (background removed, greyscale) standing on the
-                panel's bottom edge; the mask fades the cropped shirt into the black. */}
-            <div className="lg:col-span-5 lg:col-start-8 self-end flex justify-center -mx-[var(--gutter)] lg:mx-0 bg-ink lg:bg-transparent pt-10 lg:pt-0">
+            {/* Phones: the portrait stands in the bottom-right of a black block under the text. */}
+            <div className="lg:hidden flex justify-end -mx-[var(--gutter)] bg-ink pt-10">
               <Image
                 src="/pankaj-cutout.png"
                 alt="Pankaj Kumar"
                 width={704}
                 height={704}
                 priority
-                sizes="(min-width: 1024px) 460px, 340px"
-                className="hero-portrait block w-[340px] lg:w-[460px] h-auto"
+                sizes="(min-width: 480px) 420px, 92vw"
+                className="hero-portrait-wide block w-[92vw] max-w-[420px] h-auto"
               />
             </div>
           </div>
