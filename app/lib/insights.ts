@@ -14,6 +14,14 @@ export type Article = {
 
 export const articles: Article[] = [
   {
+    href: "/insights/ghostjacking-and-the-rise-of-runtime-agent-governance",
+    title: "Ghostjacking and the Rise of Runtime Agent Governance",
+    category: "AI Security",
+    description: "The firewall blocked the attack and logged it word for word; the AI agent read the log and changed the DNS. Ghostjacking shows why prompts, allowlists and access rights set before an agent runs can't govern what it does once it starts reading live data.",
+    image: "",
+    meta: "November 2026 · 8 min read"
+  },
+  {
     href: "/insights/the-horse-or-the-cart",
     title: "Are We the Horse or the Cart? Employment After AI's Exponential Curve",
     category: "AI Economics",

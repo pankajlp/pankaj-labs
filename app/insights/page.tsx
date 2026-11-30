@@ -1,41 +1,58 @@
+import type { Metadata } from "next";
 import Link from "next/link";
-import Image from "next/image";
 import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
 import { articles } from "../lib/insights";
 
+export const metadata: Metadata = {
+  title: "Writing — Pankaj Kumar",
+  description: "Essays and field notes on AI agents, LLM engineering, AI governance and what AI means for work.",
+};
+
+// A compact, full-width index: category and date on the left, title and a
+// two-line summary across the rest. No cover images; the old ones were stock
+// art reused across unrelated essays.
 export default function InsightsPage() {
   return (
     <>
       <Navbar />
       <main id="main" className="bg-paper text-ink pt-[var(--nav-h)]">
-        <section className="wrap pt-20 pb-12 md:pt-24 md:pb-16">
+        <section className="wrap pt-14 pb-8 md:pt-20 md:pb-10">
           <h1>Writing</h1>
-          <p className="lead mt-6 text-ink-2">
-            Essays and field notes on AI agents, LLM engineering, AI governance
-            and what AI means for work.
+          <p className="lead mt-5 text-ink-2">
+            {articles.length} essays and field notes on AI agents, LLM engineering, AI governance and what AI means for
+            work.
           </p>
         </section>
 
         <section className="wrap pb-[var(--section-gap-s)]">
-          <div className="rows">
-            {articles.map((article) => (
-              <Link key={article.href} href={article.href} className="group grid grid-cols-1 gap-x-[var(--gap-columns)] gap-y-5 md:grid-cols-12 py-10 items-start">
-                <div className="md:col-span-8">
-                  <h2 className="text-3xl md:text-4xl max-w-[26ch] transition-colors duration-200 group-hover:text-accent-2 group-active:text-accent">
-                    {article.title}
-                  </h2>
-                  <p className="text-ink-2 mt-4 max-w-[60ch] line-clamp-3">{article.description}</p>
-                  <p className="meta mt-4 m-0">{article.category}, {article.meta}</p>
-                </div>
-                {article.image && (
-                  <div className="relative md:col-span-4 aspect-[3/2] overflow-hidden rounded-card border border-rule">
-                    <Image src={article.image} alt="" fill sizes="(min-width: 768px) 33vw, 100vw" className="object-cover" />
-                  </div>
-                )}
-              </Link>
-            ))}
-          </div>
+          <ol className="rows m-0 p-0 list-none">
+            {articles.map((article) => {
+              const [date, readTime] = article.meta.split(" · ");
+              return (
+                <li key={article.href}>
+                  <Link
+                    href={article.href}
+                    className="group grid grid-cols-1 gap-x-[var(--gap-columns)] gap-y-2 py-5 md:grid-cols-12 transition-colors duration-200 hover:bg-paper-2"
+                  >
+                    <div className="md:col-span-3 flex flex-wrap gap-x-3 gap-y-0.5 md:block">
+                      <p className="m-0 text-sm font-semibold text-ink">{article.category}</p>
+                      <p className="meta m-0 md:mt-1">
+                        {date}
+                        {readTime ? `, ${readTime}` : ""}
+                      </p>
+                    </div>
+                    <div className="md:col-span-9">
+                      <h2 className="text-xl leading-snug max-w-none transition-colors duration-200 group-hover:text-accent-2">
+                        {article.title}
+                      </h2>
+                      <p className="text-ink-2 mt-1.5 m-0 max-w-[90ch] line-clamp-2">{article.description}</p>
+                    </div>
+                  </Link>
+                </li>
+              );
+            })}
+          </ol>
         </section>
       </main>
       <Footer />
