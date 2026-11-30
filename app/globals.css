@@ -79,3 +79,11 @@ body { text-rendering: optimizeLegibility; }
 .lane-resolve { animation: lane-resolve 520ms var(--ease-out) both; animation-delay: calc(500ms + var(--i, 0) * 260ms); }
 
 @media (prefers-reduced-motion: reduce) { .btn, .link, .nav-link, .row-link { transition: none; } .lane-resolve { animation: none; } }
+
+/* Hero portrait: the cut-out stands on the panel's bottom edge with a clean
+   cut there; its right-hand crop falls off the page edge and only the left
+   shirt edge softens, briefly. */
+.hero-portrait-wide {
+  -webkit-mask-image: linear-gradient(to right, transparent 0, #000 7%);
+  mask-image: linear-gradient(to right, transparent 0, #000 7%);
+}
