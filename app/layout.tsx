@@ -19,6 +19,7 @@ const fraunces = Fraunces({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://pankaj.nordneuron.com"),
   title: "Pankaj Kumar — Tools & Writing",
   description:
     "Free AI tools (job application tailor, work-visa fit report), side projects, and essays on AI agents, LLM engineering and governance by Pankaj Kumar.",
@@ -26,6 +27,7 @@ export const metadata: Metadata = {
     title: "Pankaj Kumar — Tools & Writing",
     description:
       "Free AI tools, side projects, and essays on AI agents, LLM engineering and governance.",
+    url: "https://pankaj.nordneuron.com",
     siteName: "Pankaj Kumar",
     images: [{ url: "/architecture.png", width: 1200, height: 630, alt: "Pankaj Kumar" }],
     locale: "en_US",

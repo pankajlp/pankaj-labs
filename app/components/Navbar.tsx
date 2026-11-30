@@ -3,6 +3,7 @@ import Link from "next/link";
 const NAV_ITEMS = [
   { label: "Tools", href: "/#tools" },
   { label: "Writing", href: "/insights" },
+  { label: "About", href: "/about" },
   { label: "NordNeuron", href: "https://nordneuron.com" },
 ];
 
