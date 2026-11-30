@@ -20,11 +20,11 @@ const fraunces = Fraunces({
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://pankaj.nordneuron.com"),
-  title: "Pankaj Kumar — Tools & Writing",
+  title: "Pankaj Kumar — Research, Builds & Writing",
   description:
-    "Free AI tools (job application tailor, work-visa fit report), side projects, and essays on AI agents, LLM engineering and governance by Pankaj Kumar.",
+    "Research that rechecks published studies, local AI builds, live products, free tools and courses, and essays on AI agents by Pankaj Kumar.",
   openGraph: {
-    title: "Pankaj Kumar — Tools & Writing",
+    title: "Pankaj Kumar — Research, Builds & Writing",
     description:
       "Free AI tools, side projects, and essays on AI agents, LLM engineering and governance.",
     url: "https://pankaj.nordneuron.com",

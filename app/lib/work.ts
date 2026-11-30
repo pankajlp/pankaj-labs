@@ -1,0 +1,232 @@
+// Everything shown on /work, grouped. Each item says what it is and its main
+// result in one or two sentences; links go to the code, paper or live demo.
+
+export type WorkLink = { label: string; href: string };
+
+export type WorkItem = {
+  title: string;
+  status: string;
+  summary: string;
+  links: WorkLink[];
+};
+
+export type WorkGroup = {
+  id: string;
+  title: string;
+  intro: string;
+  items: WorkItem[];
+};
+
+const gh = (repo: string) => `https://github.com/${repo}`;
+
+export const workGroups: WorkGroup[] = [
+  {
+    id: "replications",
+    title: "Rechecking published studies",
+    intro:
+      "I rerun published prediction studies from the authors' own data and code, and contact the authors before anything goes public. Some hold up. Some don't.",
+    items: [
+      {
+        title: "Beck & Jackson (2022), Psychological Science",
+        status: "Correction",
+        summary:
+          "Personalised prediction of loneliness and procrastination. Three data-processing errors meant the models were predicting the previous survey, not the next. Once corrected, no method beats persistence or chance.",
+        links: [{ label: "Code and write-up", href: gh("pankajlp/beck-replication") }],
+      },
+      {
+        title: "Fisher & Soyster (2019), smoking prediction",
+        status: "Correction",
+        summary:
+          "Below-chance AUCs were flipped before averaging, which lifted the mean from .69 to .75. Prediction is still above chance after the fix. Shared with the authors first.",
+        links: [{ label: "Code and write-up", href: gh("pankajlp/fisher-replication") }],
+      },
+      {
+        title: "Adler et al. (2022), PLOS ONE",
+        status: "Reproduced",
+        summary:
+          "Does pooling mobile-sensing studies (CrossCheck, StudentLife) improve mental-health symptom prediction? The headline test reproduces to the digit, but tested across people it helps in 1 of 4 cells, and no setting beats a simple median baseline.",
+        links: [{ label: "Code and findings", href: gh("pankajlp/adler-replication") }],
+      },
+      {
+        title: "Hoppe et al. (2018), eye movements and personality",
+        status: "Reproduced",
+        summary:
+          "The pipeline reproduces within .03. Under a person-level permutation test only extraversion clears chance, and no trait survives correction across the traits claimed. Two feature bugs found along the way.",
+        links: [{ label: "Code and findings", href: gh("pankajlp/hoppe-replication") }],
+      },
+      {
+        title: "How common is the AUC flip?",
+        status: "Methods scan",
+        summary:
+          "A follow-up to the Fisher recheck: 3 of 8 person-specific studies with public code use the same flipping default, and two labs have since fixed it themselves.",
+        links: [{ label: "Scan and results", href: gh("pankajlp/roc-direction-scan") }],
+      },
+    ],
+  },
+  {
+    id: "ml-research",
+    title: "Machine learning and biology research",
+    intro: "Pre-registered experiments and honest benchmarks, with every run log published.",
+    items: [
+      {
+        title: "Protein language model gains vs seed noise",
+        status: "Paper",
+        summary:
+          "25 of 40 papers report one training run per arm. Measured directly on FLIP and TAPE: when the effect is under about twice the per-seed spread, 6 to 45% of single runs report the wrong sign.",
+        links: [{ label: "Code and paper", href: gh("pankajlp/plm-gain-audit") }],
+      },
+      {
+        title: "BindFormer: protein–ligand binding affinity",
+        status: "Paper",
+        summary:
+          "A hierarchical residue-and-atom attention model on PDBbind and CASF-2016. Found and fixed a hydrogen-handling bug that inflated test scores, and reports the honest numbers.",
+        links: [{ label: "Code and paper", href: gh("pankajlp/bindformer-hierarchical-residue-atom-co-attention") }],
+      },
+      {
+        title: "Answer-checker bias in LLM leaderboards",
+        status: "Paper",
+        summary:
+          "Re-grading 7,680 MathArena answers from 64 models: checker errors depend on which model wrote the answer, enough to move the #2 model to #11.",
+        links: [
+          { label: "Paper", href: gh("pankajlp/answer-checker-bias/blob/main/paper/main.pdf") },
+          { label: "Code", href: gh("pankajlp/answer-checker-bias") },
+        ],
+      },
+      {
+        title: "LedgerBench",
+        status: "Experiment",
+        summary:
+          "Does an executable requirement memory help an AI coding agent when requirements change, or does it calcify? 5 memory strategies, 24 tasks, 60 pre-registered runs.",
+        links: [
+          { label: "Code", href: gh("NordNeuron/ledgerbench") },
+          { label: "Essay", href: "/insights/when-agents-cant-forget" },
+        ],
+      },
+    ],
+  },
+  {
+    id: "local-ai",
+    title: "Local AI builds",
+    intro: "Assistants and agents that run on my own Mac with open models: no cloud, no API keys.",
+    items: [
+      {
+        title: "Hey Buddy",
+        status: "Open source",
+        summary:
+          "A voice assistant for macOS. Say \"Hey Buddy\" to play music, arrange apps, change settings, work in Chrome or draft Gmail replies. Ollama and Whisper, all on device.",
+        links: [{ label: "Code", href: gh("pankajlp/hey-buddy") }],
+      },
+      {
+        title: "Qwen Chat",
+        status: "Live demo",
+        summary:
+          "A Claude-style chat app for local models. Its \"thinking rescue\" raised a 16k-token budget from 55% to 73% on AIME.",
+        links: [
+          { label: "Try it", href: "https://qwenfree.tail341e11.ts.net" },
+          { label: "Code", href: gh("pankajlp/qwen-chat") },
+        ],
+      },
+      {
+        title: "Voice Twin",
+        status: "Open source",
+        summary:
+          "Clone your own voice from a minute of audio and talk to an agent that answers in it, in English or Hindi. Whisper, a local LLM and Chatterbox.",
+        links: [{ label: "Code", href: gh("pankajlp/voice-twin") }],
+      },
+      {
+        title: "Probe: AI web security agent",
+        status: "Open source",
+        summary:
+          "Tests your own web apps, and the AI assistants inside them, for common security flaws, within a scope you approve. Every finding comes with evidence, a fix and a retest.",
+        links: [{ label: "Code", href: gh("pankajlp/ai-web-security-agent") }],
+      },
+    ],
+  },
+  {
+    id: "products",
+    title: "Products and live demos",
+    intro: "Things built for real users. Demos marked \"on my machine\" are hosted on my own computer and may be offline.",
+    items: [
+      {
+        title: "Yojana Sahayak",
+        status: "Live, on my machine",
+        summary:
+          "Helps people in Jharkhand find and claim government welfare schemes: eligibility checks, documents, whom to meet and complaint letters. Hindi-first web app and WhatsApp bot.",
+        links: [
+          { label: "Open", href: "https://pankajs-mac-studio.tail341e11.ts.net/" },
+          { label: "Code", href: gh("pankajlp/yojana-sahayak") },
+        ],
+      },
+      {
+        title: "LawDesk",
+        status: "Demo, on my machine",
+        summary:
+          "Case register, daily High Court cause-list alerts, deadlines and a searchable judgment library for law firms. Built first for a public-sector legal department; the demo uses a fictional firm.",
+        links: [{ label: "Demo (login on request)", href: "https://lawdesk.tail341e11.ts.net" }],
+      },
+      {
+        title: "YouLearnData",
+        status: "Live",
+        summary: "Free, interactive Excel practice in the browser, with guided exercises.",
+        links: [{ label: "Open", href: "https://youlearndata.com" }],
+      },
+      {
+        title: "NordNeuron",
+        status: "Company",
+        summary:
+          "My company: RFQ pricing for freight forwarders, from messy RFQs to priced lane tables using their own rate history.",
+        links: [{ label: "nordneuron.com", href: "https://nordneuron.com" }],
+      },
+      {
+        title: "PharmaCare Intelligence",
+        status: "Demo",
+        summary:
+          "Patient access, claims, assistance programmes and drug-safety intelligence, built on synthetic data with audit trails, MFA and e-signatures.",
+        links: [{ label: "Open demo", href: "https://pharmacare.nordneuron.com" }],
+      },
+    ],
+  },
+  {
+    id: "learning",
+    title: "Courses and learning tools",
+    intro: "Free, interactive ways to learn technical things, made for people who would otherwise give up.",
+    items: [
+      {
+        title: "AI Engineer Field Guide",
+        status: "Live",
+        summary: "42 interactive lessons on LLMs, RAG, LangGraph, agents, MCP, fine-tuning, evals and production.",
+        links: [
+          { label: "Open", href: "https://pankajs-mac-studio.tail341e11.ts.net/ai-guide/" },
+          { label: "Code", href: gh("pankajlp/ai-engineer-field-guide") },
+        ],
+      },
+      {
+        title: "Chai to Scale",
+        status: "Live",
+        summary: "Learn system design with no coding, by growing a chai stall into a national chain.",
+        links: [
+          { label: "Open", href: "https://pankajlp.github.io/chai-to-scale/" },
+          { label: "Code", href: gh("pankajlp/chai-to-scale") },
+        ],
+      },
+      {
+        title: "Byte's SQL Quest",
+        status: "Live",
+        summary: "A playful, animated SQL course for kids and beginners.",
+        links: [
+          { label: "Open", href: "https://pankajlp.github.io/sql-for-dummies/" },
+          { label: "Code", href: gh("pankajlp/sql-for-dummies") },
+        ],
+      },
+      {
+        title: "Algo Arsenal",
+        status: "Live",
+        summary: "Data structures and algorithms as a game: 20 patterns with animated visualisers and 33 guided problems.",
+        links: [
+          { label: "Open", href: "https://pankajlp.github.io/algo-arsenal/" },
+          { label: "Code", href: gh("pankajlp/algo-arsenal") },
+        ],
+      },
+    ],
+  },
+];
