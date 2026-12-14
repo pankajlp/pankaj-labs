@@ -14,6 +14,14 @@ export type Article = {
 
 export const articles: Article[] = [
   {
+    href: "/insights/quoting-in-minutes-revoking-in-hours",
+    title: "Quoting in Minutes, Revoking in Hours: What Freight Agents Need Before Speed",
+    category: "Agentic AI",
+    description: "C.H. Robinson says its agents now answer every quote request in minutes; the same week, EY and RSA surveys disagreed on how fast companies can stop an agent that goes wrong. In freight, where every wrong answer is a priced offer, the stop and the undo have to come before the speed.",
+    image: "",
+    meta: "December 2026 · 8 min read"
+  },
+  {
     href: "/insights/ghostjacking-and-the-rise-of-runtime-agent-governance",
     title: "Ghostjacking and the Rise of Runtime Agent Governance",
     category: "AI Security",
