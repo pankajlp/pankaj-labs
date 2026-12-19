@@ -1,4 +1,4 @@
-/* Same component system as nordneuron.com (base.css and these components are copied from pankajlp/pankaj-portfolio; keep them in sync). Colours differ: see tokens.css. */
+/* Component system shared with pankajlp/pankaj-portfolio (base.css and these components; keep them in sync). Colours differ: see tokens.css. */
 @import "tailwindcss";
 @import "./tokens.css";
 @import "./base.css" layer(base);
@@ -58,7 +58,7 @@ body { text-rendering: optimizeLegibility; }
 
   .panel { background: var(--color-paper-2); color: var(--color-ink); border: 1px solid var(--color-rule); border-radius: var(--radius-card); }
   /* Painted steel: re-points the tokens so anything inside reads light-on-blue. */
-  .steel { --color-paper: #121212; --color-paper-2: #1c1c1c; --color-paper-3: #262626; --color-ink: #ffffff; --color-ink-2: #d6d6d6; --color-muted: #a8a8a8; --color-rule: rgb(255 255 255 / 0.14); --color-rule-2: rgb(255 255 255 / 0.28); --color-accent: #ffffff; --color-accent-2: #ffffff; --color-focus: #ffffff; --color-signal: #ffffff; --color-signal-2: #e6e6e6; --color-signal-edge: #ffffff; --color-signal-ink: #121212; background: var(--color-paper); color: var(--color-ink); border-color: transparent; }
+  .steel { --color-paper: #2a1e2c; --color-paper-2: #352737; --color-paper-3: #413243; --color-ink: #fbf6ee; --color-ink-2: #e2d6dc; --color-muted: #b9aab8; --color-rule: rgb(251 246 238 / 0.14); --color-rule-2: rgb(251 246 238 / 0.28); --color-accent: #f2a93b; --color-accent-2: #f7c070; --color-focus: #f2a93b; --color-signal: #f2a93b; --color-signal-2: #f7c070; --color-signal-edge: #f2a93b; --color-signal-ink: #2a1e2c; background: var(--color-paper); color: var(--color-ink); border-color: transparent; }
   .steel .btn { border-color: var(--color-signal); }
   .rows > * { border-top: 1px solid var(--color-rule); }
   .rows > *:last-child { border-bottom: 1px solid var(--color-rule); }
@@ -80,10 +80,23 @@ body { text-rendering: optimizeLegibility; }
 
 @media (prefers-reduced-motion: reduce) { .btn, .link, .nav-link, .row-link { transition: none; } .lane-resolve { animation: none; } }
 
-/* Hero portrait: the cut-out stands on the panel's bottom edge with a clean
-   cut there; its right-hand crop falls off the page edge and only the left
-   shirt edge softens, briefly. */
-.hero-portrait-wide {
-  -webkit-mask-image: linear-gradient(to right, transparent 0, #000 7%);
-  mask-image: linear-gradient(to right, transparent 0, #000 7%);
-}
+/* Research log study pages: Markdown rendered by app/lib/research.ts. */
+.research-body > * + * { margin-top: var(--space-md); }
+.research-body h2 { margin-top: var(--space-xl); font-size: var(--text-xl); }
+.research-body h2 + * { margin-top: var(--space-sm); }
+.research-body ul, .research-body ol { padding-left: 1.25rem; }
+.research-body li + li { margin-top: var(--space-xs); }
+.research-body ul { list-style: disc; }
+.research-body a { color: var(--color-accent-2); font-weight: 600; text-decoration: underline; text-decoration-color: var(--color-rule-2); text-underline-offset: 0.2em; }
+.research-body a:hover { text-decoration-color: currentColor; }
+.research-body code { font-family: var(--font-mono); font-size: 0.9em; background: var(--color-paper-2); padding: 0.1em 0.3em; border-radius: 3px; }
+.research-body table { width: 100%; border-collapse: collapse; font-size: var(--text-sm); font-variant-numeric: tabular-nums; }
+.research-body th { text-align: left; font-weight: 500; color: var(--color-muted); padding: var(--space-xs) var(--space-sm); border-bottom: 1px solid var(--color-rule-2); }
+.research-body td { padding: var(--space-xs) var(--space-sm); border-bottom: 1px solid var(--color-rule); }
+
+/* Research-log result marks: a small dot in the verdict colour. */
+.verdict { display: inline-flex; align-items: center; gap: 0.5em; font-weight: 600; }
+.verdict::before { content: ""; width: 0.6em; height: 0.6em; border-radius: 50%; background: var(--v, var(--color-neutral)); flex: none; }
+.verdict[data-o="holds"] { --v: var(--color-holds); }
+.verdict[data-o="partial"] { --v: var(--color-partial); }
+.verdict[data-o="does-not-hold"] { --v: var(--color-fails); }

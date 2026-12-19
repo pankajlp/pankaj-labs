@@ -170,7 +170,7 @@ export default function ArticlePage() {
 
         {/* Closing */}
         <div className="border-l-[3px] border-rule pl-6 text-[18px] italic leading-[2] text-muted">
-          Pankaj Kumar builds AI and operational intelligence systems at NordNeuron, with a focus on LLM architecture, freight analytics, and enterprise automation — including the identity, access, and audit scaffolding that keeps autonomous agents governable in production.
+          Pankaj Kumar is a data scientist who builds and tests AI systems, with a focus on LLM architecture, freight analytics, and enterprise automation — including the identity, access, and audit scaffolding that keeps autonomous agents governable in production.
         </div>
       </article>
     </main>

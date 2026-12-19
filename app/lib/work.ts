@@ -230,18 +230,11 @@ export const workGroups: WorkGroup[] = [
         ],
       },
       {
-        title: "NordNeuron",
-        status: "Company",
-        summary:
-          "My company: RFQ pricing for freight forwarders, from messy RFQs to priced lane tables using their own rate history.",
-        links: [{ label: "nordneuron.com", href: "https://nordneuron.com" }],
-      },
-      {
         title: "PharmaCare Intelligence",
         status: "Demo",
         summary:
           "Patient access, claims, assistance programmes and drug-safety intelligence, built on synthetic data with audit trails, MFA and e-signatures.",
-        links: [{ label: "Open demo", href: "https://pharmacare.nordneuron.com" }],
+        links: [],
       },
     ],
   },

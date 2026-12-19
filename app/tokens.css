@@ -1,12 +1,14 @@
-/* Personal-site tokens: same structure as nordneuron.com's tokens.css, but
- * monochrome (grey paper, near-black ink, black buttons and panels), after
- * the Figma portfolio the site borrows its hero and contact section from. */
+/* Personal-site tokens: same structure as the shared component system, with
+ * a warm palette: off-white paper, aubergine ink, plum for links and buttons,
+ * marigold only on dark bands. Verdict colours mark research-log results. */
 @theme static {
-  --color-paper: #f4f4f3; --color-paper-2: #e8e8e7; --color-paper-3: #dcdcdb; --color-paper-4: #cfcfce;
-  --color-ink: #121212; --color-ink-2: #3d3d3d; --color-muted: #5e5e5e;
-  --color-rule: rgb(18 18 18 / 0.12); --color-rule-2: rgb(18 18 18 / 0.24);
-  --color-accent: #121212; --color-accent-2: #000000; --color-accent-ink: #ffffff; --color-accent-wash: rgb(18 18 18 / 0.06); --color-focus: #121212;
-  --color-signal: #121212; --color-signal-2: #000000; --color-signal-edge: #121212; --color-signal-ink: #ffffff;
+  --color-paper: #faf8f4; --color-paper-2: #f2ede5; --color-paper-3: #e8e1d6; --color-paper-4: #dcd3c6;
+  --color-ink: #2a1e2c; --color-ink-2: #514353; --color-muted: #6d6170;
+  --color-rule: rgb(42 30 44 / 0.12); --color-rule-2: rgb(42 30 44 / 0.24);
+  --color-accent: #7a2e63; --color-accent-2: #64224f; --color-accent-ink: #ffffff; --color-accent-wash: rgb(122 46 99 / 0.07); --color-focus: #7a2e63;
+  --color-signal: #7a2e63; --color-signal-2: #64224f; --color-signal-edge: #7a2e63; --color-signal-ink: #ffffff;
+  --color-marigold: #f2a93b;
+  --color-holds: #2f6b3f; --color-partial: #a0620b; --color-fails: #a3322a; --color-neutral: #8a7f8c;
   --color-success: #2b7a4b; --color-warning: #9a5b0f; --color-error: #b3261e;
   --font-display: var(--font-plex), ui-sans-serif, system-ui, sans-serif;
   --font-body: var(--font-plex), ui-sans-serif, system-ui, sans-serif;

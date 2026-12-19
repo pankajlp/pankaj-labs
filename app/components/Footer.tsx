@@ -5,11 +5,12 @@ import { Mail } from "lucide-react";
 const LINKS = [
   { label: "Work", href: "/work" },
   { label: "Tools", href: "/#tools" },
+  { label: "Research", href: "/research" },
   { label: "Writing", href: "/insights" },
   { label: "About", href: "/about" },
 ];
 
-// Same footer as nordneuron.com: a mast, the wordmark over the links.
+// Footer: a mast, the wordmark over the links.
 export default function Footer() {
   return (
     <footer className="border-t border-rule bg-paper">
@@ -22,14 +23,13 @@ export default function Footer() {
             {LINKS.map((link) => (
               <Link key={link.label} href={link.href} className="nav-link">{link.label}</Link>
             ))}
-            <a href="https://nordneuron.com" className="nav-link">NordNeuron</a>
           </nav>
           <div className="flex items-center gap-1 -ml-3 md:ml-0">
             <a href="https://github.com/pankajlp" target="_blank" rel="noopener noreferrer" aria-label="Pankaj Kumar on GitHub" className="nav-link"><FaGithub size={18} aria-hidden="true" /></a>
             <a href="mailto:contact@nordneuron.com" aria-label="Email" className="nav-link"><Mail size={18} aria-hidden="true" /></a>
           </div>
         </div>
-        <p className="meta mt-6 mb-0">© {new Date().getFullYear()} Pankaj Kumar. Freight AI work lives at <a href="https://nordneuron.com" className="link">nordneuron.com</a>.</p>
+        <p className="meta mt-6 mb-0">© {new Date().getFullYear()} Pankaj Kumar.</p>
       </div>
     </footer>
   );
