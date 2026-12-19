@@ -1,0 +1,58 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import Navbar from "../../components/Navbar";
+import Footer from "../../components/Footer";
+import { getStudies, getStudy, OUTCOMES, CONTACT, formatDate } from "../../lib/research";
+
+export const dynamicParams = false;
+
+export function generateStaticParams() {
+  return getStudies().map((s) => ({ slug: s.slug }));
+}
+
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
+  const { slug } = await params;
+  const s = getStudy(slug);
+  return s ? { title: `${s.title} — Research log`, description: s.verdict } : {};
+}
+
+export default async function StudyPage({ params }: { params: Promise<{ slug: string }> }) {
+  const { slug } = await params;
+  const s = getStudy(slug);
+  if (!s) notFound();
+
+  const facts: [string, React.ReactNode][] = [
+    ["Paper", s.doi ? <a className="link" href={`https://doi.org/${s.doi}`}>{s.paper}{s.year ? `, ${s.year}` : ""}</a> : `${s.paper}${s.year ? `, ${s.year}` : ""}`],
+    ["Result", <><span className="verdict" data-o={s.outcome}>{OUTCOMES[s.outcome]}</span><span className="block mt-1">{s.verdict}</span></>],
+    ["Status", CONTACT[s.contact]],
+    ["Code and data", s.repo ? <a className="link" href={s.repo}>{s.repo.replace("https://", "")}</a> : "Not public yet"],
+    ["Log", `Started ${formatDate(s.started)}, updated ${formatDate(s.updated)}`],
+  ];
+
+  return (
+    <>
+      <Navbar />
+      <main id="main" className="bg-paper text-ink pt-[var(--nav-h)]">
+        <article className="wrap pt-14 md:pt-20 pb-[var(--section-gap-s)]">
+          <p className="meta m-0">
+            <Link href="/research" className="link">Research log</Link> · {s.field}
+          </p>
+          <h1 className="mt-4 max-w-[24ch]">{s.title}</h1>
+
+          <dl className="mt-10 grid grid-cols-1 md:grid-cols-[12rem_1fr] gap-x-[var(--gap-columns)] border-t border-rule">
+            {facts.map(([k, v]) => (
+              <div key={k} className="contents">
+                <dt className="meta pt-4 md:pb-4 md:border-b border-rule">{k}</dt>
+                <dd className="m-0 pb-4 pt-1 md:pt-4 border-b border-rule">{v}</dd>
+              </div>
+            ))}
+          </dl>
+
+          <div className="research-body prose-measure mt-12" dangerouslySetInnerHTML={{ __html: s.html }} />
+        </article>
+      </main>
+      <Footer />
+    </>
+  );
+}
