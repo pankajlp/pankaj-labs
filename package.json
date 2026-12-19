@@ -13,6 +13,7 @@
     "framer-motion": "^12.38.0",
     "lucide-react": "^1.14.0",
     "mammoth": "^1.12.2",
+    "marked": "^18.4.2",
     "next": "16.2.7",
     "postcss": "^8.5.15",
     "react": "^19.2.6",

@@ -5,11 +5,12 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Menu, X } from "lucide-react";
 
-// Same chrome as nordneuron.com: an edge-aligned bar, the wordmark, links,
+// Site chrome: an edge-aligned bar, the wordmark, links,
 // one action, and a full-screen menu on phones.
 const NAV_ITEMS = [
   { label: "Work", href: "/work" },
   { label: "Tools", href: "/#tools" },
+  { label: "Research", href: "/research" },
   { label: "Writing", href: "/insights" },
   { label: "About", href: "/about" },
 ];
@@ -58,7 +59,6 @@ export default function Navbar() {
           </div>
 
           <div className="flex items-center gap-2">
-            <a href="https://nordneuron.com" className="hidden sm:inline-flex btn btn-quiet btn-sm">NordNeuron</a>
             <button
               type="button"
               onClick={() => setMenuOpen((v) => !v)}
@@ -88,7 +88,6 @@ export default function Navbar() {
                 </Link>
               ))}
             </div>
-            <a href="https://nordneuron.com" className="btn btn-quiet mt-10 self-start">NordNeuron</a>
           </nav>
         </div>
       )}

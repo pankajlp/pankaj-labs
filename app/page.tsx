@@ -1,11 +1,12 @@
 import Link from "next/link";
 import Image from "next/image";
-import { FaGithub, FaLinkedin } from "react-icons/fa";
+import { FaGithub } from "react-icons/fa";
 import { Mail } from "lucide-react";
 import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
 import { articles } from "./lib/insights";
 import { workGroups } from "./lib/work";
+import { getStudies, OUTCOMES } from "./lib/research";
 
 type Tool = {
   title: string;
@@ -85,61 +86,61 @@ const projectCount = workGroups.reduce((n, g) => n + g.items.length, 0);
 
 export default function Home() {
   const [lead, ...rest] = articles.slice(0, 3);
+  const recent = getStudies().filter((s) => s.outcome !== "in-progress").slice(0, 4);
   return (
     <>
       <Navbar />
       <main id="main" className="bg-paper text-ink">
-        {/* Hero after the Figma portfolio: name on the left, photo in a black
-            panel cut on a diagonal. On phones the panel sits under the text. */}
-        <section className="relative overflow-hidden border-b border-rule pt-[var(--nav-h)]">
-          <div
-            aria-hidden="true"
-            className="hidden lg:block absolute top-[var(--nav-h)] right-0 bottom-0 w-[44%] bg-ink [clip-path:polygon(24%_0,100%_0,100%_100%,0_100%)]"
-          />
-          {/* Wide screens: the portrait stands in the panel's bottom-right corner, so
-              the photo's right-hand crop falls off the page edge. */}
-          <div className="hidden lg:block absolute right-0 bottom-0 w-[min(40vw,520px)]">
-            <Image
-              src="/pankaj-cutout.png"
-              alt="Pankaj Kumar"
-              width={704}
-              height={704}
-              priority
-              sizes="520px"
-              className="hero-portrait-wide block w-full h-auto"
-            />
-          </div>
-          <div className="wrap relative grid grid-cols-1 gap-y-10 lg:grid-cols-12 lg:min-h-[600px]">
-            <div className="lg:col-span-6 self-center py-14 md:py-20">
-              <p className="m-0 text-lg text-ink-2">Hi, I&apos;m</p>
-              <h1 className="mt-1 max-w-none text-[length:clamp(3rem,4.5vw+1rem,5.5rem)] leading-[0.98]">Pankaj Kumar</h1>
-              <p className="mt-4 m-0 text-lg font-semibold text-ink">Data scientist working on freight AI, research and local AI.</p>
-              <p className="lead mt-5 text-ink-2">
-                My company work lives at <a href="https://nordneuron.com" className="link">NordNeuron</a>. This is
-                everything else: research that rechecks published studies, AI I run on my own machine, free tools and
-                courses, and essays on AI agents.
+        {/* Hero: who I am on the left; on the right, the newest rechecks from the
+            research log, each with its result, so the first thing on the page is
+            the work rather than a portrait. */}
+        <section className="border-b border-rule pt-[var(--nav-h)]">
+          <div className="wrap grid grid-cols-1 gap-x-[var(--gap-columns)] gap-y-12 py-14 md:py-20 lg:grid-cols-12 lg:items-center lg:min-h-[560px]">
+            <div className="lg:col-span-6">
+              <div className="flex items-center gap-4">
+                <span className="block w-16 h-16 rounded-full overflow-hidden bg-paper-3 flex-none">
+                  <Image
+                    src="/pankaj-cutout.png"
+                    alt=""
+                    width={704}
+                    height={704}
+                    priority
+                    sizes="96px"
+                    className="w-full h-full object-cover scale-[1.6] origin-[50%_28%]"
+                  />
+                </span>
+                <p className="m-0 text-lg text-ink-2">Hi, I&apos;m</p>
+              </div>
+              <h1 className="mt-3 max-w-none text-[length:clamp(3rem,4.5vw+1rem,5.5rem)] leading-[0.98]">Pankaj Kumar</h1>
+              <p className="lead mt-6 text-ink-2">
+                A data scientist. I rerun published studies from their authors&apos; own data and code to see whether
+                the findings hold. I also build AI that runs on my own machine, make free tools and courses, and write
+                about AI agents.
               </p>
               <div className="mt-8 flex flex-col gap-3 sm:flex-row">
                 <Link href="/work" className="btn">See all {projectCount} projects</Link>
                 <a href="#contact" className="btn btn-quiet">Get in touch</a>
               </div>
-              <ul className="mt-8 m-0 p-0 list-none flex gap-2">
-                <li><a href="https://github.com/pankajlp" target="_blank" rel="noopener noreferrer" aria-label="GitHub" className="btn btn-quiet btn-sm w-11 px-0"><FaGithub size={17} aria-hidden="true" /></a></li>
-                <li><a href="https://www.linkedin.com/company/nordneuron/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" className="btn btn-quiet btn-sm w-11 px-0"><FaLinkedin size={17} aria-hidden="true" /></a></li>
-                <li><a href="mailto:contact@nordneuron.com" aria-label="Email" className="btn btn-quiet btn-sm w-11 px-0"><Mail size={17} aria-hidden="true" /></a></li>
-              </ul>
             </div>
-            {/* Phones: the portrait stands in the bottom-right of a black block under the text. */}
-            <div className="lg:hidden flex justify-end -mx-[var(--gutter)] bg-ink pt-10">
-              <Image
-                src="/pankaj-cutout.png"
-                alt="Pankaj Kumar"
-                width={704}
-                height={704}
-                priority
-                sizes="(min-width: 480px) 420px, 92vw"
-                className="hero-portrait-wide block w-[92vw] max-w-[420px] h-auto"
-              />
+
+            <div className="lg:col-span-5 lg:col-start-8">
+              <div className="flex items-baseline justify-between gap-4 pb-3 border-b border-rule-2">
+                <h2 className="text-lg font-semibold tracking-normal">Latest rechecks</h2>
+                <Link href="/research" className="link text-sm">Research log</Link>
+              </div>
+              <ul className="m-0 p-0 list-none">
+                {recent.map((s) => (
+                  <li key={s.slug} className="border-b border-rule">
+                    <Link href={`/research/${s.slug}`} className="group block py-4">
+                      <p className="m-0 font-semibold text-ink transition-colors duration-200 group-hover:text-accent">{s.title}</p>
+                      <p className="m-0 mt-1 text-sm text-ink-2">
+                        <span className="verdict" data-o={s.outcome}>{OUTCOMES[s.outcome]}</span>
+                        <span className="text-muted">, {s.paper}{s.year ? ` ${s.year}` : ""}</span>
+                      </p>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
             </div>
           </div>
         </section>
@@ -194,7 +195,7 @@ export default function Home() {
           </div>
         </section>
 
-        {/* Latest writing, laid out like nordneuron.com's insights block */}
+        {/* Latest writing: one lead essay, two more beside it */}
         <section className="section">
           <div className="wrap">
             <div className="flex flex-wrap items-end justify-between gap-6 mb-12">
@@ -227,8 +228,7 @@ export default function Home() {
               <h2 className="text-[length:var(--text-display)] leading-none max-w-[14ch]">Get in touch.</h2>
               <p className="lead text-ink-2 mt-6">
                 A question about one of the studies, a tool you want to use, or something to build together. Email
-                reaches me fastest. Pricing freight RFQs? Try the{" "}
-                <a href="https://nordneuron.com/rfq" className="link">free NordNeuron pilot</a>.
+                reaches me fastest.
               </p>
             </div>
             <div className="lg:col-span-4 lg:col-start-9 grid gap-6 justify-items-start">
@@ -238,7 +238,6 @@ export default function Home() {
               <ul className="m-0 p-0 list-none grid gap-1">
                 <li><a href="mailto:contact@nordneuron.com" className="link">contact@nordneuron.com</a></li>
                 <li><a href="https://github.com/pankajlp" target="_blank" rel="noopener noreferrer" className="link inline-flex items-center gap-2"><FaGithub size={14} aria-hidden="true" />GitHub</a></li>
-                <li><a href="https://www.linkedin.com/company/nordneuron/" target="_blank" rel="noopener noreferrer" className="link inline-flex items-center gap-2"><FaLinkedin size={14} aria-hidden="true" />LinkedIn</a></li>
               </ul>
             </div>
           </div>

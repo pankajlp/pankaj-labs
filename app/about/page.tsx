@@ -1,13 +1,13 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { FaGithub, FaLinkedin } from "react-icons/fa";
+import { FaGithub } from "react-icons/fa";
 import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
 
 export const metadata: Metadata = {
   title: "About — Pankaj Kumar",
   description:
-    "Pankaj Kumar: data scientist working on freight and supply-chain AI, founder of NordNeuron. Background in freight analytics, analytics engineering and AI systems.",
+    "Pankaj Kumar: data scientist who rechecks published studies and builds AI systems. Background in freight analytics, analytics engineering and AI systems.",
 };
 
 const background = [
@@ -58,9 +58,8 @@ export default function AboutPage() {
                 itself.
               </p>
               <p>
-                My company work lives at <a href="https://nordneuron.com" className="link">NordNeuron</a>, where
-                I&apos;m building RFQ pricing tools for freight forwarders. This site is everything else: research,
-                free tools and essays on AI agents and how they get used in practice.
+                This site collects that work: reruns of published studies, free tools, and essays on AI agents and
+                how they get used in practice.
               </p>
             </div>
           </div>
@@ -78,9 +77,6 @@ export default function AboutPage() {
             <div className="mt-5 flex flex-wrap gap-5">
               <a href="https://github.com/pankajlp" target="_blank" rel="noopener noreferrer" className="link inline-flex items-center gap-1.5">
                 <FaGithub size={14} aria-hidden="true" /> GitHub
-              </a>
-              <a href="https://www.linkedin.com/company/nordneuron/" target="_blank" rel="noopener noreferrer" className="link inline-flex items-center gap-1.5">
-                <FaLinkedin size={14} aria-hidden="true" /> LinkedIn
               </a>
             </div>
           </aside>

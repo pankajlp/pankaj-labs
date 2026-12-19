@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { IBM_Plex_Sans, IBM_Plex_Mono } from "next/font/google";
 import "./globals.css";
 
-// Same type system as nordneuron.com: Plex Sans for everything, Plex Mono
+// Type system: Plex Sans for everything, Plex Mono
 // only where text is raw input or code. The variables sit on <html> so the
 // tokens in tokens.css can resolve them.
 const plex = IBM_Plex_Sans({
