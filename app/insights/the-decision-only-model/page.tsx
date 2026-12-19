@@ -2,6 +2,7 @@
 import { useEffect, useState } from "react";
 import Navbar from "../../components/Navbar";
 import Footer from "../../components/Footer";
+import EssayCover from "../../components/EssayCover";
 
 export default function ArticlePage() {
   const [scrollProgress, setScrollProgress] = useState(0);
@@ -57,6 +58,9 @@ export default function ArticlePage() {
           <span>•</span>
           <span>8 min read</span>
         </div>
+
+        <EssayCover />
+
 
         {/* Intro */}
         <section className="mt-14 space-y-7 text-[18px] leading-[2] text-ink">

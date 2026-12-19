@@ -2,6 +2,7 @@
 import { useEffect, useState } from "react";
 import Navbar from "../../components/Navbar";
 import Footer from "../../components/Footer";
+import EssayCover from "../../components/EssayCover";
 
 const sources = [
   { label: "C.H. Robinson, “Gartner® Analysis of C.H. Robinson’s Framework for Scaling Agentic AI” (press release, 7 December 2026)", href: "https://www.chrobinson.com/en-us/about-us/newsroom/press-releases/2026/gartner-analysis-of-ch-robinson-framework-for-scaling-agentic-ai/" },
@@ -54,6 +55,9 @@ export default function ArticlePage() {
           <span>•</span>
           <span>8 min read</span>
         </div>
+
+        <EssayCover />
+
 
         {/* Intro */}
         <section className="mt-14 space-y-7 text-[18px] leading-[2] text-ink">
