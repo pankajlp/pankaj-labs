@@ -18,8 +18,8 @@ type Tool = {
 };
 
 // Ranked by how useful each is to a visitor today: it opens in the browser,
-// costs nothing to try, and solves a problem many people have. Job Radar is
-// hosted on my own machine, so it can be offline. Everything else is on /work.
+// costs nothing to try, and solves a problem many people have. Job Radar and
+// Qwen Chat are hosted on my own machine, so they can be offline. Everything else is on /work.
 const tools: Tool[] = [
   {
     title: "Replication Desk",
@@ -39,13 +39,13 @@ const tools: Tool[] = [
     href: "https://jobradar.tail341e11.ts.net",
   },
   {
-    title: "Work-Visa Fit Report",
-    status: "Live",
-    image: "/images/tools/visa-report.webp",
+    title: "Qwen Chat",
+    status: "Demo, on my machine",
+    image: "/images/tools/qwen-chat.webp",
     description:
-      "Paste a resume for a personalised non-EU work-visa guide across 27 countries, each rated with route, salary floor and path to PR.",
-    href: "/labs/visa-report",
-    githubUrl: "https://github.com/NordNeuron/job-cockpit",
+      "A free chat assistant running on an open model on my own Mac, with web search, file uploads and voice. No account needed.",
+    href: "https://qwenfree.tail341e11.ts.net",
+    githubUrl: "https://github.com/pankajlp/qwen-chat",
   },
   {
     title: "YouLearnData",
