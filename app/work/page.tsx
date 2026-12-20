@@ -17,20 +17,22 @@ export default function WorkPage() {
     <>
       <Navbar />
       <main id="main" className="bg-paper text-ink pt-[var(--nav-h)]">
-        <section className="wrap pt-16 pb-10 md:pt-24 md:pb-14">
-          <h1>Work</h1>
-          <p className="lead mt-6 text-ink-2">
-            Research that checks whether published results hold up, AI systems that run on my own machine, and products
-            built for real people. Code and data are public wherever I can share them.
-          </p>
-          <nav aria-label="Sections" className="mt-8 flex flex-wrap gap-x-1 -ml-2">
-            {workGroups.map((group) => (
-              <a key={group.id} href={`#${group.id}`} className="nav-link">
-                {group.title}
-              </a>
-            ))}
-          </nav>
-        </section>
+        <div className="scene scene-work">
+          <section className="wrap pt-16 pb-10 md:pt-24 md:pb-14">
+            <h1>Work</h1>
+            <p className="lead mt-6 text-ink-2">
+              Research that checks whether published results hold up, AI systems that run on my own machine, and products
+              built for real people. Code and data are public wherever I can share them.
+            </p>
+            <nav aria-label="Sections" className="mt-8 flex flex-wrap gap-x-1 -ml-2">
+              {workGroups.map((group) => (
+                <a key={group.id} href={`#${group.id}`} className="nav-link">
+                  {group.title}
+                </a>
+              ))}
+            </nav>
+          </section>
+        </div>
 
         {workGroups.map((group, i) => (
           <section key={group.id} id={group.id} className={`section scroll-mt-[var(--nav-h)] ${i % 2 === 0 ? "band" : ""}`}>

@@ -43,44 +43,46 @@ export default function AboutPage() {
     <>
       <Navbar />
       <main id="main" className="bg-paper text-ink pt-[var(--nav-h)]">
-        <section className="wrap pt-16 pb-16 md:pt-24 md:pb-20 grid grid-cols-1 gap-x-[var(--gap-columns)] gap-y-12 lg:grid-cols-12">
-          <div className="lg:col-span-7">
-            <h1>Hi, I&apos;m Pankaj.</h1>
-            <div className="mt-8 space-y-5 text-ink-2 text-[length:var(--text-lead)] leading-[1.55] max-w-[60ch]">
-              <p>
-                I&apos;m a data scientist who has spent most of my career around freight and supply chains: rate
-                sheets, RFQs, warehouse data and the reports people use to make decisions from them.
-              </p>
-              <p>
-                Most operational decisions still depend on scattered information: spreadsheets, emails, carrier
-                portals and dashboards that show what happened but not what to do. That is what pulled me from
-                building dashboards toward building systems that can read that context and help with the decision
-                itself.
-              </p>
-              <p>
-                This site collects that work: reruns of published studies, free tools, and essays on AI agents and
-                how they get used in practice.
-              </p>
+        <div className="scene scene-about">
+          <section className="wrap pt-16 pb-16 md:pt-24 md:pb-20 grid grid-cols-1 gap-x-[var(--gap-columns)] gap-y-12 lg:grid-cols-12">
+            <div className="lg:col-span-7">
+              <h1>Hi, I&apos;m Pankaj.</h1>
+              <div className="mt-8 space-y-5 text-ink-2 text-[length:var(--text-lead)] leading-[1.55] max-w-[60ch]">
+                <p>
+                  I&apos;m a data scientist who has spent most of my career around freight and supply chains: rate
+                  sheets, RFQs, warehouse data and the reports people use to make decisions from them.
+                </p>
+                <p>
+                  Most operational decisions still depend on scattered information: spreadsheets, emails, carrier
+                  portals and dashboards that show what happened but not what to do. That is what pulled me from
+                  building dashboards toward building systems that can read that context and help with the decision
+                  itself.
+                </p>
+                <p>
+                  This site collects that work: reruns of published studies, free tools, and essays on AI agents and
+                  how they get used in practice.
+                </p>
+              </div>
             </div>
-          </div>
-
-          <aside className="panel lg:col-span-4 lg:col-start-9 p-6 h-fit">
-            <h2 className="text-lg font-semibold">Background</h2>
-            <dl className="mt-4 m-0 rows">
-              {background.map((item) => (
-                <div key={item.title} className="py-4">
-                  <dt className="font-semibold">{item.title}</dt>
-                  <dd className="m-0 mt-1 meta">{item.detail}</dd>
-                </div>
-              ))}
-            </dl>
-            <div className="mt-5 flex flex-wrap gap-5">
-              <a href="https://github.com/pankajlp" target="_blank" rel="noopener noreferrer" className="link inline-flex items-center gap-1.5">
-                <FaGithub size={14} aria-hidden="true" /> GitHub
-              </a>
-            </div>
-          </aside>
-        </section>
+  
+            <aside className="panel lg:col-span-4 lg:col-start-9 p-6 h-fit">
+              <h2 className="text-lg font-semibold">Background</h2>
+              <dl className="mt-4 m-0 rows">
+                {background.map((item) => (
+                  <div key={item.title} className="py-4">
+                    <dt className="font-semibold">{item.title}</dt>
+                    <dd className="m-0 mt-1 meta">{item.detail}</dd>
+                  </div>
+                ))}
+              </dl>
+              <div className="mt-5 flex flex-wrap gap-5">
+                <a href="https://github.com/pankajlp" target="_blank" rel="noopener noreferrer" className="link inline-flex items-center gap-1.5">
+                  <FaGithub size={14} aria-hidden="true" /> GitHub
+                </a>
+              </div>
+            </aside>
+          </section>
+        </div>
 
         <section className="section band">
           <div className="wrap">

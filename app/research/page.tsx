@@ -16,14 +16,16 @@ export default function ResearchPage() {
     <>
       <Navbar />
       <main id="main" className="bg-paper text-ink pt-[var(--nav-h)]">
-        <section className="wrap pt-14 pb-8 md:pt-20 md:pb-10">
-          <h1>Research log</h1>
-          <p className="lead mt-5 text-ink-2 prose-measure">
-            I take published studies and rerun them from the data and code their authors shared, to see whether the
-            findings hold. Each one is written up in plain language, with a diagram of how the check worked, and the
-            technical detail for specialists underneath. Finished reruns are public, so anyone can check my work too.
-          </p>
-        </section>
+        <div className="scene scene-research">
+          <section className="wrap pt-14 pb-8 md:pt-20 md:pb-10">
+            <h1>Research log</h1>
+            <p className="lead mt-5 text-ink-2 prose-measure">
+              I take published studies and rerun them from the data and code their authors shared, to see whether the
+              findings hold. Each one is written up in plain language, with a diagram of how the check worked, and the
+              technical detail for specialists underneath. Finished reruns are public, so anyone can check my work too.
+            </p>
+          </section>
+        </div>
 
         <section className="wrap pb-[var(--section-gap-s)]">
           <ol className="m-0 p-0 list-none border-t border-rule-2">

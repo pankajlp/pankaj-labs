@@ -131,3 +131,36 @@ body { text-rendering: optimizeLegibility; }
 body { background: radial-gradient(1100px 700px at 12% -8%, rgb(244 184 96 / 0.15), transparent 60%), var(--color-paper); background-attachment: fixed; }
 .lamp { position: fixed; inset: 0; pointer-events: none; z-index: 0; background: radial-gradient(420px circle at var(--lx, 50%) var(--ly, -30%), rgb(244 184 96 / 0.07), transparent 70%); transition: opacity var(--dur-long) var(--ease-out); }
 main, footer { position: relative; }
+
+/* Night scenes behind page headers (ComfyUI, see public/images/scenes).
+   The image sits on the right; a gradient from the page colour keeps the
+   text on the left readable, and the bottom fades into the page. */
+.scene {
+  position: relative;
+  background:
+    linear-gradient(0deg, var(--color-paper) 0%, rgb(28 26 46 / 0) 40%),
+    linear-gradient(90deg, rgb(28 26 46 / .96) 0%, rgb(28 26 46 / .82) 40%, rgb(28 26 46 / .35) 75%, rgb(28 26 46 / .15) 100%),
+    var(--scene) right center / cover no-repeat,
+    var(--color-paper);
+}
+.scene-home { --scene: url(/images/scenes/home.webp); }
+.scene-research { --scene: url(/images/scenes/research.webp); }
+.scene-writing { --scene: url(/images/scenes/writing.webp); }
+.scene-work { --scene: url(/images/scenes/work.webp); }
+.scene-about { --scene: url(/images/scenes/about.webp); }
+/* The homepage hero has text on both sides, so it gets an even veil. */
+.scene-home {
+  background:
+    linear-gradient(0deg, var(--color-paper) 0%, rgb(28 26 46 / 0) 30%),
+    linear-gradient(90deg, rgb(28 26 46 / .9) 0%, rgb(28 26 46 / .5) 50%, rgb(28 26 46 / .62) 100%),
+    var(--scene) right center / cover no-repeat,
+    var(--color-paper);
+}
+@media (max-width: 767px) {
+  .scene, .scene-home {
+    background:
+      linear-gradient(0deg, var(--color-paper) 0%, rgb(28 26 46 / .78) 45%, rgb(28 26 46 / .6) 100%),
+      var(--scene) 70% center / cover no-repeat,
+      var(--color-paper);
+  }
+}

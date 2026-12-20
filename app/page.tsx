@@ -101,7 +101,7 @@ export default function Home() {
         {/* Hero: who I am on the left; on the right, the newest rechecks from the
             research log, each with its result, so the first thing on the page is
             the work rather than a portrait. */}
-        <section className="border-b border-rule pt-[var(--nav-h)]">
+        <section className="scene scene-home border-b border-rule pt-[var(--nav-h)]">
           <div className="wrap grid grid-cols-1 gap-x-[var(--gap-columns)] gap-y-12 py-14 md:py-20 lg:grid-cols-12 lg:items-center lg:min-h-[560px]">
             <div className="lg:col-span-6">
               <div className="flex items-center gap-4">
