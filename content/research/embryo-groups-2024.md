@@ -6,11 +6,10 @@ doi: 10.1038/s41467-023-44522-2
 field: Biology · RNA-seq
 outcome: partial
 verdict: The pipeline reproduces, but "distinct transcriptional signatures" doesn't follow from two non-overlapping gene lists.
-contact: not-yet
+contact: shared
 repo: https://github.com/pankajlp/embryo-groups-reanalysis
 started: 2026-12-20
 updated: 2026-12-20
-draft: true
 ---
 
 ## The claim
@@ -28,4 +27,4 @@ This rerun covers only the RNA-seq. The survival and craniofacial experiments be
 
 ## Log
 
-- **20 Dec 2026** — Rerun finished; repository made public.
+- **20 Dec 2026** — Rerun finished, repository made public, results shared with the authors.
