@@ -57,8 +57,8 @@ body { text-rendering: optimizeLegibility; }
   .nav-link[aria-current="page"], .nav-link[aria-current="true"] { color: var(--color-ink); box-shadow: inset 0 -2px 0 var(--color-accent); }
 
   .panel { background: var(--color-paper-2); color: var(--color-ink); border: 1px solid var(--color-rule); border-radius: var(--radius-card); }
-  /* Painted steel: re-points the tokens so anything inside reads light-on-blue. */
-  .steel { --color-paper: #2a1e2c; --color-paper-2: #352737; --color-paper-3: #413243; --color-ink: #fbf6ee; --color-ink-2: #e2d6dc; --color-muted: #b9aab8; --color-rule: rgb(251 246 238 / 0.14); --color-rule-2: rgb(251 246 238 / 0.28); --color-accent: #f2a93b; --color-accent-2: #f7c070; --color-focus: #f2a93b; --color-signal: #f2a93b; --color-signal-2: #f7c070; --color-signal-edge: #f2a93b; --color-signal-ink: #2a1e2c; background: var(--color-paper); color: var(--color-ink); border-color: transparent; }
+  /* Dusk band: re-points the tokens to dusky rose for contrast sections. */
+  .steel { --color-paper: #3a2342; --color-paper-2: #452a4e; --color-paper-3: #52325c; --color-ink: #fbf1e4; --color-ink-2: #e6d4dc; --color-muted: #c4adbf; --color-rule: rgb(251 241 228 / 0.14); --color-rule-2: rgb(251 241 228 / 0.28); --color-accent: #f39a8b; --color-accent-2: #f7b3a6; --color-focus: #f39a8b; --color-signal: #f39a8b; --color-signal-2: #f7b3a6; --color-signal-edge: #f39a8b; --color-signal-ink: #2a1630; background: var(--color-paper); color: var(--color-ink); border-color: transparent; }
   .steel .btn { border-color: var(--color-signal); }
   .rows > * { border-top: 1px solid var(--color-rule); }
   .rows > *:last-child { border-bottom: 1px solid var(--color-rule); }
@@ -125,3 +125,9 @@ body { text-rendering: optimizeLegibility; }
 .research-tech > summary::after { content: "+"; color: var(--color-accent); font-size: 1.25em; line-height: 1; }
 .research-tech[open] > summary::after { content: "–"; }
 .research-tech > .research-body { padding-bottom: var(--space-lg); }
+
+/* Lamplight: a warm pool of light at the top of every page, and a faint lamp
+   that follows the pointer (LampGlow) on devices with a mouse. */
+body { background: radial-gradient(1100px 700px at 12% -8%, rgb(244 184 96 / 0.15), transparent 60%), var(--color-paper); background-attachment: fixed; }
+.lamp { position: fixed; inset: 0; pointer-events: none; z-index: 0; background: radial-gradient(420px circle at var(--lx, 50%) var(--ly, -30%), rgb(244 184 96 / 0.07), transparent 70%); transition: opacity var(--dur-long) var(--ease-out); }
+main, footer { position: relative; }

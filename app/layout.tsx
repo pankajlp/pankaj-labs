@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
-import { IBM_Plex_Sans, IBM_Plex_Mono } from "next/font/google";
+import { IBM_Plex_Sans, IBM_Plex_Mono, Fraunces } from "next/font/google";
+import LampGlow from "./components/LampGlow";
 import "./globals.css";
 
-// Type system: Plex Sans for everything, Plex Mono
+// Type system: Fraunces for headings, Plex Sans for text, Plex Mono
 // only where text is raw input or code. The variables sit on <html> so the
 // tokens in tokens.css can resolve them.
 const plex = IBM_Plex_Sans({
@@ -16,6 +17,9 @@ const plexMono = IBM_Plex_Mono({
   variable: "--font-plex-mono",
   weight: ["400", "500"],
 });
+
+// Fraunces (soft optical-size serif) for headings: the "Lamplight" voice.
+const fraunces = Fraunces({ subsets: ["latin"], variable: "--font-fraunces", axes: ["SOFT", "opsz"] });
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://pankaj.nordneuron.com"),
@@ -40,7 +44,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${plex.variable} ${plexMono.variable}`}>
+    <html lang="en" className={`${plex.variable} ${plexMono.variable} ${fraunces.variable}`}>
       <head>
         {/* Google Adsense */}
         <script
@@ -49,7 +53,10 @@ export default function RootLayout({
           crossOrigin="anonymous"
         />
       </head>
-      <body>{children}</body>
+      <body>
+        <LampGlow />
+        {children}
+      </body>
     </html>
   );
 }

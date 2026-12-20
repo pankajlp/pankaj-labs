@@ -64,9 +64,9 @@ export default function ResumeUpload({
         <p
           className={`mt-3 text-sm ${
             status.kind === "error"
-              ? "text-red-600"
+              ? "text-error"
               : status.kind === "done"
-              ? "text-emerald-700"
+              ? "text-success"
               : "text-muted"
           }`}
         >

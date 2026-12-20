@@ -70,10 +70,10 @@ export default function JobTailorLab() {
 
   const scoreColor =
     !result || result.atsScore < 45
-      ? "text-red-600"
+      ? "text-error"
       : result.atsScore < 70
-      ? "text-amber-600"
-      : "text-emerald-600";
+      ? "text-warning"
+      : "text-success";
 
   const inputClass =
     "w-full rounded-card border border-rule bg-paper-2 px-4 py-3 text-ink placeholder:text-muted focus:outline-none focus:border-accent/50 focus:ring-2 focus:ring-stone-900/5 transition-all";

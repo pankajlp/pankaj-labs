@@ -3,6 +3,7 @@ import { useEffect, useState } from "react";
 import Navbar from "../../components/Navbar";
 import Footer from "../../components/Footer";
 import EssayCover from "../../components/EssayCover";
+import ReadNext from "../../components/ReadNext";
 
 export default function ArticlePage() {
   const [scrollProgress, setScrollProgress] = useState(0);
@@ -278,6 +279,7 @@ export default function ArticlePage() {
         <div className="mt-12 border-l-[3px] border-rule pl-6 text-[18px] italic leading-[2] text-muted">
           The interesting question for long-running agents isn&apos;t how much they can remember — it&apos;s whether they can be trusted to let go of what stopped being true. Build the retirement path with the same care as the memory itself.
         </div>
+        <ReadNext />
       </article>
     </main>
       <Footer />

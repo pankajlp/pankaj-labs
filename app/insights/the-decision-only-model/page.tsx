@@ -3,6 +3,7 @@ import { useEffect, useState } from "react";
 import Navbar from "../../components/Navbar";
 import Footer from "../../components/Footer";
 import EssayCover from "../../components/EssayCover";
+import ReadNext from "../../components/ReadNext";
 
 export default function ArticlePage() {
   const [scrollProgress, setScrollProgress] = useState(0);
@@ -282,6 +283,7 @@ export default function ArticlePage() {
         <div className="border-l-[3px] border-rule pl-6 text-[18px] italic leading-[2] text-muted">
           Pankaj Kumar is a data scientist who builds and tests AI systems, with a focus on LLM architecture, freight analytics, and enterprise automation — including the routing, gating, and decision layers that keep autonomous agents fast, cheap, and accountable in production.
         </div>
+        <ReadNext />
       </article>
     </main>
       <Footer />
