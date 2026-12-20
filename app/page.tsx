@@ -13,13 +13,27 @@ type Tool = {
   status: string;
   description: string;
   href: string;
-  githubUrl: string;
+  githubUrl?: string;
+  image: string;
 };
 
+// Ranked by how useful each is to a visitor today: it opens in the browser,
+// costs nothing to try, is hosted (not on my own machine), and solves a problem
+// many people have. Everything else is on /work.
 const tools: Tool[] = [
+  {
+    title: "Replication Desk",
+    status: "Live",
+    image: "/images/tools/replication-desk.webp",
+    description:
+      "Check a paper's numbers before you trust them: p-values that don't match their test statistic, impossible means, flipped AUCs, gains smaller than seed noise, and repeated measures counted as people.",
+    href: "https://replication-desk.pages.dev",
+    githubUrl: "https://github.com/pankajlp/replication-desk",
+  },
   {
     title: "Job Application Tailor",
     status: "Live",
+    image: "/images/tools/job-tailor.webp",
     description:
       "Paste a resume and job description for an ATS match score, a role-tailored resume, and a ready-to-send cover letter.",
     href: "/labs/job-tailor",
@@ -28,41 +42,35 @@ const tools: Tool[] = [
   {
     title: "Work-Visa Fit Report",
     status: "Live",
+    image: "/images/tools/visa-report.webp",
     description:
       "Paste a resume for a personalised non-EU work-visa guide across 27 countries, each rated with route, salary floor and path to PR.",
     href: "/labs/visa-report",
     githubUrl: "https://github.com/NordNeuron/job-cockpit",
   },
   {
+    title: "YouLearnData",
+    status: "Live",
+    image: "/images/tools/youlearndata.webp",
+    description: "Interactive Excel practice in the browser, with guided exercises.",
+    href: "https://youlearndata.com",
+  },
+  {
     title: "Algo Arsenal",
     status: "Live",
+    image: "/images/tools/algo-arsenal.webp",
     description:
       "Data structures and algorithms as a game: 20 patterns with animated visualisers, 33 guided problems and a pattern-recognition trainer.",
     href: "https://pankajlp.github.io/algo-arsenal/",
     githubUrl: "https://github.com/pankajlp/algo-arsenal",
   },
   {
-    title: "LedgerBench",
-    status: "Research",
-    description:
-      "A pre-registered benchmark for how AI coding agents remember requirements across sessions: five memory strategies, 24 tasks, 60 frozen runs.",
-    href: "/insights/when-agents-cant-forget",
-    githubUrl: "https://github.com/NordNeuron/ledgerbench",
-  },
-  {
-    title: "NexConvert",
-    status: "Utility",
-    description: "Converts Clash proxy settings (.yaml) into Sing-box formats (.json) with a web dashboard.",
-    href: "https://convert.nordneuron.com",
-    githubUrl: "https://github.com/NordNeuron/nexconvert-tool",
-  },
-  {
-    title: "Folder Flow",
-    status: "Utility",
-    description:
-      "A client-side app for organising local folders, with a visual tree preview of the new hierarchy before anything moves.",
-    href: "https://flow.nordneuron.com",
-    githubUrl: "https://github.com/NordNeuron/folder-organizer",
+    title: "Chai to Scale",
+    status: "Live",
+    image: "/images/tools/chai-to-scale.webp",
+    description: "Learn system design with no coding, by growing a chai stall into a national chain.",
+    href: "https://pankajlp.github.io/chai-to-scale/",
+    githubUrl: "https://github.com/pankajlp/chai-to-scale",
   },
 ];
 
@@ -98,15 +106,15 @@ export default function Home() {
           <div className="wrap grid grid-cols-1 gap-x-[var(--gap-columns)] gap-y-12 py-14 md:py-20 lg:grid-cols-12 lg:items-center lg:min-h-[560px]">
             <div className="lg:col-span-6">
               <div className="flex items-center gap-4">
-                <span className="block w-16 h-16 rounded-full overflow-hidden bg-paper-3 flex-none">
+                <span className="block w-20 h-20 rounded-full overflow-hidden bg-[#f2c98a] ring-4 ring-paper shadow-[0_0_0_1px_var(--color-rule-2)] flex-none">
                   <Image
-                    src="/pankaj-cutout.png"
+                    src="/images/pankaj.webp"
                     alt=""
-                    width={704}
-                    height={704}
+                    width={480}
+                    height={480}
                     priority
-                    sizes="96px"
-                    className="w-full h-full object-cover scale-[1.6] origin-[50%_28%]"
+                    sizes="80px"
+                    className="w-full h-full object-cover"
                   />
                 </span>
                 <p className="m-0 text-lg text-ink-2">Hi, I&apos;m</p>
@@ -145,6 +153,51 @@ export default function Home() {
           </div>
         </section>
 
+        {/* Tools */}
+        <section id="tools" className="section band scroll-mt-[var(--nav-h)]">
+          <div className="wrap grid grid-cols-1 gap-x-[var(--gap-columns)] gap-y-10 lg:grid-cols-12">
+            <div className="lg:col-span-12 grid grid-cols-1 gap-y-4 md:grid-cols-12 md:items-end gap-x-[var(--gap-columns)]">
+              <h2 className="md:col-span-6">Tools to try</h2>
+              <p className="lead text-ink-2 m-0 md:col-span-5 md:col-start-8">
+                My six most useful, in order. Each opens in your browser and is free to try. The{" "}
+                <Link href="/work" className="link">Work page</Link> has the rest.
+              </p>
+            </div>
+            <ol className="rows lg:col-span-12 m-0 p-0 list-none">
+              {tools.map((tool, i) => (
+                <li key={tool.title} className="py-7 grid grid-cols-[2.5rem_1fr] md:grid-cols-[3rem_minmax(0,1fr)_20rem] gap-x-3 md:gap-x-6 gap-y-4">
+                  <span aria-hidden="true" className="font-display text-2xl leading-none text-accent tabular-nums pt-0.5">{i + 1}</span>
+                  <div>
+                  <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+                    <h3>{tool.title}</h3>
+                    <p className="meta m-0">{tool.status}</p>
+                  </div>
+                  <p className="text-ink-2 mt-2 m-0 max-w-[60ch]">{tool.description}</p>
+                  <div className="mt-3 flex flex-wrap gap-x-5 gap-y-1">
+                    <Link href={tool.href} {...external(tool.href)} className="link">Open</Link>
+                    {tool.githubUrl && (
+                      <a href={tool.githubUrl} target="_blank" rel="noopener noreferrer" className="link inline-flex items-center gap-1.5">
+                        <FaGithub size={13} aria-hidden="true" /> Code
+                      </a>
+                    )}
+                  </div>
+                  </div>
+                  <Link href={tool.href} {...external(tool.href)} tabIndex={-1} aria-hidden="true" className="col-start-2 md:col-start-3 md:row-start-1 block">
+                    <Image
+                      src={tool.image}
+                      alt=""
+                      width={960}
+                      height={600}
+                      sizes="(min-width: 768px) 320px, 90vw"
+                      className="w-full h-auto rounded-md border border-rule-2 bg-paper-3 shadow-[0_1px_0_var(--color-rule)] transition-transform duration-200 hover:-translate-y-0.5"
+                    />
+                  </Link>
+                </li>
+              ))}
+            </ol>
+          </div>
+        </section>
+
         {/* Selected work */}
         <section className="section">
           <div className="wrap">
@@ -168,33 +221,6 @@ export default function Home() {
           </div>
         </section>
 
-        {/* Tools */}
-        <section id="tools" className="section band scroll-mt-[var(--nav-h)]">
-          <div className="wrap grid grid-cols-1 gap-x-[var(--gap-columns)] gap-y-10 lg:grid-cols-12">
-            <div className="lg:col-span-4">
-              <h2>Free tools</h2>
-              <p className="lead text-ink-2 mt-5">Small things I built because I needed them. All free, all open source.</p>
-            </div>
-            <ul className="rows lg:col-span-8 m-0 p-0 list-none">
-              {tools.map((tool) => (
-                <li key={tool.title} className="py-7">
-                  <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
-                    <h3>{tool.title}</h3>
-                    <p className="meta m-0">{tool.status}</p>
-                  </div>
-                  <p className="text-ink-2 mt-2 m-0 max-w-[60ch]">{tool.description}</p>
-                  <div className="mt-3 flex flex-wrap gap-x-5 gap-y-1">
-                    <Link href={tool.href} {...external(tool.href)} className="link">Open</Link>
-                    <a href={tool.githubUrl} target="_blank" rel="noopener noreferrer" className="link inline-flex items-center gap-1.5">
-                      <FaGithub size={13} aria-hidden="true" /> Code
-                    </a>
-                  </div>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </section>
-
         {/* Latest writing: one lead essay, two more beside it */}
         <section className="section">
           <div className="wrap">
@@ -213,10 +239,15 @@ export default function Home() {
               </Link>
               <div className="lg:col-span-5 grid content-start">
                 {rest.map((article) => (
-                  <Link key={article.href} href={article.href} className="group block border-t border-rule-2 pt-6 pb-8">
+                  <Link key={article.href} href={article.href} className="group grid grid-cols-[7rem_1fr] gap-x-5 border-t border-rule-2 pt-6 pb-8">
+                    {article.image ? (
+                      <Image src={article.image} alt="" width={1344} height={768} sizes="112px" className="w-full h-auto rounded-md bg-paper-3 mt-1" />
+                    ) : <span />}
+                    <div>
                     <h3 className="transition-colors duration-200 group-hover:text-accent">{article.title}</h3>
                     <p className="text-ink-2 text-sm mt-3 m-0 line-clamp-3">{article.description}</p>
                     <p className="meta mt-3 m-0">{`${article.category}, ${article.meta}`}</p>
+                    </div>
                   </Link>
                 ))}
               </div>
