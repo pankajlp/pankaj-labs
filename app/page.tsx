@@ -204,6 +204,9 @@ export default function Home() {
             </div>
             <div className="grid grid-cols-1 gap-[var(--gap-columns)] lg:grid-cols-12">
               <Link href={lead.href} className="group lg:col-span-7 block border-t border-rule-2 pt-6">
+                {lead.image && (
+                  <Image src={lead.image} alt="" width={1344} height={768} sizes="(min-width: 1024px) 760px, 100vw" className="w-full h-auto rounded-[var(--radius-card)] bg-paper-3 mb-6" />
+                )}
                 <h3 className="text-3xl md:text-4xl max-w-[22ch] transition-colors duration-200 group-hover:text-accent">{lead.title}</h3>
                 <p className="text-ink-2 mt-5 m-0 max-w-[60ch]">{lead.description}</p>
                 <p className="meta mt-5 m-0">{`${lead.category}, ${lead.meta}`}</p>

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import Image from "next/image";
 import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
 import { articles } from "../lib/insights";
@@ -10,8 +11,7 @@ export const metadata: Metadata = {
 };
 
 // A compact, full-width index: category and date on the left, title and a
-// two-line summary across the rest. No cover images; the old ones were stock
-// art reused across unrelated essays.
+// two-line summary in the middle, and the essay's cover photo on the right.
 export default function InsightsPage() {
   return (
     <>
@@ -42,12 +42,17 @@ export default function InsightsPage() {
                         {readTime ? `, ${readTime}` : ""}
                       </p>
                     </div>
-                    <div className="md:col-span-9">
+                    <div className="md:col-span-7">
                       <h2 className="text-xl leading-snug max-w-none transition-colors duration-200 group-hover:text-accent-2">
                         {article.title}
                       </h2>
                       <p className="text-ink-2 mt-1.5 m-0 max-w-[90ch] line-clamp-2">{article.description}</p>
                     </div>
+                    {article.image && (
+                      <div className="hidden md:block md:col-span-2 self-start">
+                        <Image src={article.image} alt="" width={1344} height={768} sizes="200px" className="w-full h-auto rounded-[var(--radius-card)] bg-paper-3" />
+                      </div>
+                    )}
                   </Link>
                 </li>
               );
