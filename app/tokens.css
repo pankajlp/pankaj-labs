@@ -10,13 +10,13 @@
   --color-marigold: #f4b860; --color-rose: #f39a8b;
   --color-holds: #86c995; --color-partial: #f2b75c; --color-fails: #f08d7f; --color-neutral: #9e97a8;
   --color-success: #86c995; --color-warning: #f2b75c; --color-error: #f08d7f;
-  --font-display: var(--font-fraunces), Georgia, serif;
+  --font-display: var(--font-newsreader), Georgia, serif;
   --font-body: var(--font-plex), ui-sans-serif, system-ui, sans-serif;
   --font-outlier: var(--font-plex-mono), ui-monospace, "SF Mono", Menlo, monospace;
   --text-xs: 0.8125rem; --text-sm: 0.875rem; --text-md: 1rem; --text-lg: 1.25rem; --text-xl: 1.5625rem; --text-2xl: 1.953rem; --text-3xl: 2.441rem;
   --text-display-s: clamp(2.25rem, 4vw + 0.5rem, 3.75rem); --text-display: clamp(2.75rem, 5vw + 1rem, 5.25rem);
   --text-section: clamp(2rem, 2.5vw + 1rem, 3.25rem); --text-title: clamp(1.25rem, 0.75vw + 0.875rem, 1.625rem); --text-lead: clamp(1.125rem, 0.35vw + 1rem, 1.375rem);
-  --tracking-display: -0.015em;
+  --tracking-display: -0.01em;
   --radius-card: 6px; --radius-control: 6px; --radius-pill: 999px; --shadow-card: none;
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1); --ease-in: cubic-bezier(0.7, 0, 0.84, 0); --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
 }

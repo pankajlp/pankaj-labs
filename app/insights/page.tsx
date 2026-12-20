@@ -17,13 +17,15 @@ export default function InsightsPage() {
     <>
       <Navbar />
       <main id="main" className="bg-paper text-ink pt-[var(--nav-h)]">
-        <section className="wrap pt-14 pb-8 md:pt-20 md:pb-10">
-          <h1>Writing</h1>
-          <p className="lead mt-5 text-ink-2">
-            {articles.length} essays and field notes on AI agents, LLM engineering, AI governance and what AI means for
-            work.
-          </p>
-        </section>
+        <div className="scene scene-writing">
+          <section className="wrap pt-14 pb-8 md:pt-20 md:pb-10">
+            <h1>Writing</h1>
+            <p className="lead mt-5 text-ink-2">
+              {articles.length} essays and field notes on AI agents, LLM engineering, AI governance and what AI means for
+              work.
+            </p>
+          </section>
+        </div>
 
         <section className="wrap pb-[var(--section-gap-s)]">
           <ol className="rows m-0 p-0 list-none">
