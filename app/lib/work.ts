@@ -275,6 +275,24 @@ export const workGroups: WorkGroup[] = [
         ],
       },
       {
+        title: "NexConvert",
+        status: "Utility",
+        summary: "Converts Clash proxy settings (.yaml) into Sing-box format (.json), with a web dashboard.",
+        links: [
+          { label: "Open", href: "https://convert.nordneuron.com" },
+          { label: "Code", href: gh("NordNeuron/nexconvert-tool") },
+        ],
+      },
+      {
+        title: "Folder Flow",
+        status: "Utility",
+        summary: "Organise local folders in the browser, with a tree preview of the new layout before anything moves.",
+        links: [
+          { label: "Open", href: "https://flow.nordneuron.com" },
+          { label: "Code", href: gh("NordNeuron/folder-organizer") },
+        ],
+      },
+      {
         title: "PharmaCare Intelligence",
         status: "Demo",
         summary:

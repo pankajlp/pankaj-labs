@@ -13,10 +13,21 @@ type Tool = {
   status: string;
   description: string;
   href: string;
-  githubUrl: string;
+  githubUrl?: string;
 };
 
+// Ranked by how useful each is to a visitor today: it opens in the browser,
+// costs nothing to try, is hosted (not on my own machine), and solves a problem
+// many people have. Everything else is on /work.
 const tools: Tool[] = [
+  {
+    title: "Replication Desk",
+    status: "Live",
+    description:
+      "Check a paper's numbers before you trust them: p-values that don't match their test statistic, impossible means, flipped AUCs, gains smaller than seed noise, and repeated measures counted as people.",
+    href: "https://replication-desk.pages.dev",
+    githubUrl: "https://github.com/pankajlp/replication-desk",
+  },
   {
     title: "Job Application Tailor",
     status: "Live",
@@ -34,6 +45,12 @@ const tools: Tool[] = [
     githubUrl: "https://github.com/NordNeuron/job-cockpit",
   },
   {
+    title: "YouLearnData",
+    status: "Live",
+    description: "Interactive Excel practice in the browser, with guided exercises.",
+    href: "https://youlearndata.com",
+  },
+  {
     title: "Algo Arsenal",
     status: "Live",
     description:
@@ -42,27 +59,11 @@ const tools: Tool[] = [
     githubUrl: "https://github.com/pankajlp/algo-arsenal",
   },
   {
-    title: "LedgerBench",
-    status: "Research",
-    description:
-      "A pre-registered benchmark for how AI coding agents remember requirements across sessions: five memory strategies, 24 tasks, 60 frozen runs.",
-    href: "/insights/when-agents-cant-forget",
-    githubUrl: "https://github.com/NordNeuron/ledgerbench",
-  },
-  {
-    title: "NexConvert",
-    status: "Utility",
-    description: "Converts Clash proxy settings (.yaml) into Sing-box formats (.json) with a web dashboard.",
-    href: "https://convert.nordneuron.com",
-    githubUrl: "https://github.com/NordNeuron/nexconvert-tool",
-  },
-  {
-    title: "Folder Flow",
-    status: "Utility",
-    description:
-      "A client-side app for organising local folders, with a visual tree preview of the new hierarchy before anything moves.",
-    href: "https://flow.nordneuron.com",
-    githubUrl: "https://github.com/NordNeuron/folder-organizer",
+    title: "Chai to Scale",
+    status: "Live",
+    description: "Learn system design with no coding, by growing a chai stall into a national chain.",
+    href: "https://pankajlp.github.io/chai-to-scale/",
+    githubUrl: "https://github.com/pankajlp/chai-to-scale",
   },
 ];
 
@@ -145,6 +146,41 @@ export default function Home() {
           </div>
         </section>
 
+        {/* Tools */}
+        <section id="tools" className="section band scroll-mt-[var(--nav-h)]">
+          <div className="wrap grid grid-cols-1 gap-x-[var(--gap-columns)] gap-y-10 lg:grid-cols-12">
+            <div className="lg:col-span-4">
+              <h2>Tools to try</h2>
+              <p className="lead text-ink-2 mt-5">
+                My six most useful, in order. Each opens in your browser and is free to try. The{" "}
+                <Link href="/work" className="link">Work page</Link> has the rest.
+              </p>
+            </div>
+            <ol className="rows lg:col-span-8 m-0 p-0 list-none">
+              {tools.map((tool, i) => (
+                <li key={tool.title} className="py-7 grid grid-cols-[2.5rem_1fr] gap-x-3">
+                  <span aria-hidden="true" className="font-display text-2xl leading-none text-accent tabular-nums pt-0.5">{i + 1}</span>
+                  <div>
+                  <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+                    <h3>{tool.title}</h3>
+                    <p className="meta m-0">{tool.status}</p>
+                  </div>
+                  <p className="text-ink-2 mt-2 m-0 max-w-[60ch]">{tool.description}</p>
+                  <div className="mt-3 flex flex-wrap gap-x-5 gap-y-1">
+                    <Link href={tool.href} {...external(tool.href)} className="link">Open</Link>
+                    {tool.githubUrl && (
+                      <a href={tool.githubUrl} target="_blank" rel="noopener noreferrer" className="link inline-flex items-center gap-1.5">
+                        <FaGithub size={13} aria-hidden="true" /> Code
+                      </a>
+                    )}
+                  </div>
+                  </div>
+                </li>
+              ))}
+            </ol>
+          </div>
+        </section>
+
         {/* Selected work */}
         <section className="section">
           <div className="wrap">
@@ -165,33 +201,6 @@ export default function Home() {
                 </Link>
               ))}
             </div>
-          </div>
-        </section>
-
-        {/* Tools */}
-        <section id="tools" className="section band scroll-mt-[var(--nav-h)]">
-          <div className="wrap grid grid-cols-1 gap-x-[var(--gap-columns)] gap-y-10 lg:grid-cols-12">
-            <div className="lg:col-span-4">
-              <h2>Free tools</h2>
-              <p className="lead text-ink-2 mt-5">Small things I built because I needed them. All free, all open source.</p>
-            </div>
-            <ul className="rows lg:col-span-8 m-0 p-0 list-none">
-              {tools.map((tool) => (
-                <li key={tool.title} className="py-7">
-                  <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
-                    <h3>{tool.title}</h3>
-                    <p className="meta m-0">{tool.status}</p>
-                  </div>
-                  <p className="text-ink-2 mt-2 m-0 max-w-[60ch]">{tool.description}</p>
-                  <div className="mt-3 flex flex-wrap gap-x-5 gap-y-1">
-                    <Link href={tool.href} {...external(tool.href)} className="link">Open</Link>
-                    <a href={tool.githubUrl} target="_blank" rel="noopener noreferrer" className="link inline-flex items-center gap-1.5">
-                      <FaGithub size={13} aria-hidden="true" /> Code
-                    </a>
-                  </div>
-                </li>
-              ))}
-            </ul>
           </div>
         </section>
 
