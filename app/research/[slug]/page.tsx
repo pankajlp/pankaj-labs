@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import Navbar from "../../components/Navbar";
 import Footer from "../../components/Footer";
+import ResearchFlow from "../../components/ResearchFlow";
 import { getStudies, getStudy, OUTCOMES, CONTACT, formatDate } from "../../lib/research";
 
 export const dynamicParams = false;
@@ -14,7 +15,7 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
   const s = getStudy(slug);
-  return s ? { title: `${s.title} — Research log`, description: s.verdict } : {};
+  return s ? { title: `${s.title} — Research log`, description: s.plain } : {};
 }
 
 export default async function StudyPage({ params }: { params: Promise<{ slug: string }> }) {
@@ -27,7 +28,7 @@ export default async function StudyPage({ params }: { params: Promise<{ slug: st
     ["Result", <><span className="verdict" data-o={s.outcome}>{OUTCOMES[s.outcome]}</span><span className="block mt-1">{s.verdict}</span></>],
     ["Status", CONTACT[s.contact]],
     ["Code and data", s.repo ? <a className="link" href={s.repo}>{s.repo.replace("https://", "")}</a> : "Not public yet"],
-    ["Log", `Started ${formatDate(s.started)}, updated ${formatDate(s.updated)}`],
+    ["Dates", `Started ${formatDate(s.started)}, updated ${formatDate(s.updated)}`],
   ];
 
   return (
@@ -39,8 +40,22 @@ export default async function StudyPage({ params }: { params: Promise<{ slug: st
             <Link href="/research" className="link">Research log</Link> · {s.field}
           </p>
           <h1 className="mt-4 max-w-[24ch]">{s.title}</h1>
+          <p className="lead mt-6 text-ink-2 prose-measure">{s.plain}</p>
 
-          <dl className="mt-10 grid grid-cols-1 md:grid-cols-[12rem_1fr] gap-x-[var(--gap-columns)] border-t border-rule">
+          <div className="mt-12">
+            <ResearchFlow steps={s.flow} outcome={s.outcome} />
+          </div>
+
+          <div className="research-body prose-measure mt-14" dangerouslySetInnerHTML={{ __html: s.html }} />
+
+          {s.technical && (
+            <details className="research-tech prose-measure mt-14">
+              <summary>For specialists: the technical detail</summary>
+              <div className="research-body" dangerouslySetInnerHTML={{ __html: s.technical }} />
+            </details>
+          )}
+
+          <dl className="mt-14 grid grid-cols-1 md:grid-cols-[12rem_1fr] gap-x-[var(--gap-columns)] border-t border-rule">
             {facts.map(([k, v]) => (
               <div key={k} className="contents">
                 <dt className="meta pt-4 md:pb-4 md:border-b border-rule">{k}</dt>
@@ -49,7 +64,12 @@ export default async function StudyPage({ params }: { params: Promise<{ slug: st
             ))}
           </dl>
 
-          <div className="research-body prose-measure mt-12" dangerouslySetInnerHTML={{ __html: s.html }} />
+          {s.log && (
+            <section className="prose-measure mt-12">
+              <h2 className="text-xl">Log</h2>
+              <div className="research-body mt-3" dangerouslySetInnerHTML={{ __html: s.log }} />
+            </section>
+          )}
         </article>
       </main>
       <Footer />

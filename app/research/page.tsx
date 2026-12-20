@@ -19,47 +19,38 @@ export default function ResearchPage() {
         <section className="wrap pt-14 pb-8 md:pt-20 md:pb-10">
           <h1>Research log</h1>
           <p className="lead mt-5 text-ink-2 prose-measure">
-            I rerun published analyses from the data and code their authors shared, then check whether the claims
-            follow. Each entry says what reproduced, what didn&apos;t, and where it stands. Finished reruns are public, so
-            anyone can check my work too.
+            I take published studies and rerun them from the data and code their authors shared, to see whether the
+            findings hold. Each one is written up in plain language, with a diagram of how the check worked, and the
+            technical detail for specialists underneath. Finished reruns are public, so anyone can check my work too.
           </p>
         </section>
 
         <section className="wrap pb-[var(--section-gap-s)]">
-          <div className="overflow-x-auto">
-            <table className="ledger">
-              <thead>
-                <tr>
-                  <th scope="col">Study</th>
-                  <th scope="col">Result</th>
-                  <th scope="col" className="hidden md:table-cell">Status</th>
-                  <th scope="col" className="hidden md:table-cell">Updated</th>
-                </tr>
-              </thead>
-              <tbody>
-                {studies.map((s) => (
-                  <tr key={s.slug} className="align-top">
-                    <td className="max-w-[28rem]">
-                      <Link href={`/research/${s.slug}`} className="link text-base">
-                        {s.title}
-                      </Link>
-                      <p className="meta m-0 mt-1">
+          <ol className="m-0 p-0 list-none border-t border-rule-2">
+            {studies.map((s) => (
+              <li key={s.slug} className="border-b border-rule">
+                <Link href={`/research/${s.slug}`} className="group grid grid-cols-1 md:grid-cols-12 gap-x-[var(--gap-columns)] gap-y-3 py-8 md:py-10">
+                  <div className="md:col-span-3">
+                    <p className="meta m-0">{s.field}</p>
+                    <p className="meta m-0 mt-1">Updated {formatDate(s.updated)}</p>
+                  </div>
+                  <div className="md:col-span-9 max-w-[62ch]">
+                    <h2 className="text-2xl md:text-3xl transition-colors duration-200 group-hover:text-accent">{s.title}</h2>
+                    <p className="text-ink-2 mt-3 m-0">{s.plain}</p>
+                    <p className="mt-4 m-0 flex flex-wrap items-center gap-x-5 gap-y-1 text-sm">
+                      <span className="verdict" data-o={s.outcome}>{OUTCOMES[s.outcome]}</span>
+                      <span className="text-ink-2">{CONTACT[s.contact] !== "—" ? CONTACT[s.contact] : ""}</span>
+                      <span className="meta">
                         {s.paper}
-                        {s.year ? `, ${s.year}` : ""} · {s.field}
-                      </p>
-                    </td>
-                    <td className="max-w-[22rem]">
-                      <p className="m-0 verdict" data-o={s.outcome}>{OUTCOMES[s.outcome]}</p>
-                      <p className="m-0 mt-1 text-ink-2">{s.verdict}</p>
-                    </td>
-                    <td className="hidden md:table-cell whitespace-nowrap text-ink-2">{CONTACT[s.contact]}</td>
-                    <td className="hidden md:table-cell whitespace-nowrap text-ink-2">{formatDate(s.updated)}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-          <p className="meta mt-6 prose-measure">
+                        {s.year ? `, ${s.year}` : ""}
+                      </span>
+                    </p>
+                  </div>
+                </Link>
+              </li>
+            ))}
+          </ol>
+          <p className="meta mt-8 prose-measure">
             &ldquo;Holds up&rdquo; means the main claim survived the rerun and a stricter test. &ldquo;Partly
             holds&rdquo; means the analysis reproduces but some claims are overstated or don&apos;t follow from it.
             &ldquo;Does not hold&rdquo; means the result goes away once a data problem is fixed. Found a mistake?
