@@ -18,8 +18,8 @@ type Tool = {
 };
 
 // Ranked by how useful each is to a visitor today: it opens in the browser,
-// costs nothing to try, is hosted (not on my own machine), and solves a problem
-// many people have. Everything else is on /work.
+// costs nothing to try, and solves a problem many people have. Job Radar is
+// hosted on my own machine, so it can be offline. Everything else is on /work.
 const tools: Tool[] = [
   {
     title: "Replication Desk",
@@ -31,13 +31,12 @@ const tools: Tool[] = [
     githubUrl: "https://github.com/pankajlp/replication-desk",
   },
   {
-    title: "Job Application Tailor",
-    status: "Live",
-    image: "/images/tools/job-tailor.webp",
+    title: "Job Radar",
+    status: "Demo, on my machine",
+    image: "/images/tools/job-radar.webp",
     description:
-      "Paste a resume and job description for an ATS match score, a role-tailored resume, and a ready-to-send cover letter.",
-    href: "/labs/job-tailor",
-    githubUrl: "https://github.com/NordNeuron/job-cockpit",
+      "Jobs from LinkedIn, Indeed, Naukri, Glassdoor and company career pages, ranked against your resume, with alerts for strong matches and cover notes checked against what your resume actually says.",
+    href: "https://jobradar.tail341e11.ts.net",
   },
   {
     title: "Work-Visa Fit Report",
