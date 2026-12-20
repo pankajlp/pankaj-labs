@@ -3,6 +3,7 @@ import { useEffect, useState } from "react";
 import Navbar from "../../components/Navbar";
 import Footer from "../../components/Footer";
 import EssayCover from "../../components/EssayCover";
+import ReadNext from "../../components/ReadNext";
 
 const sources = [
   { label: "C.H. Robinson, “Gartner® Analysis of C.H. Robinson’s Framework for Scaling Agentic AI” (press release, 7 December 2026)", href: "https://www.chrobinson.com/en-us/about-us/newsroom/press-releases/2026/gartner-analysis-of-ch-robinson-framework-for-scaling-agentic-ai/" },
@@ -203,6 +204,7 @@ export default function ArticlePage() {
         <div className="border-l-[3px] border-rule pl-6 text-[18px] italic leading-[2] text-muted">
           Pankaj Kumar is a data scientist who builds and tests AI systems, with a focus on LLM architecture, freight analytics, and enterprise automation.
         </div>
+        <ReadNext />
       </article>
     </main>
       <Footer />

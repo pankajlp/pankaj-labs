@@ -3,6 +3,7 @@ import { useEffect, useState } from "react";
 import Navbar from "../../components/Navbar";
 import Footer from "../../components/Footer";
 import EssayCover from "../../components/EssayCover";
+import ReadNext from "../../components/ReadNext";
 
 export default function ArticlePage() {
   const [scrollProgress, setScrollProgress] = useState(0);
@@ -143,6 +144,7 @@ export default function ArticlePage() {
         <div className="border-l-[3px] border-rule pl-6 text-[18px] italic leading-[2] text-muted">
           The interesting number for 2026 isn&apos;t which model leads a benchmark — it&apos;s how much of a production agent&apos;s traffic never reaches one. Treat the routing layer and its per-step evals as the architecture decision, not an afterthought bolted on once the frontier bill arrives.
         </div>
+        <ReadNext />
       </article>
     </main>
       <Footer />

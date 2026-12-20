@@ -1,22 +1,22 @@
-/* Personal-site tokens: same structure as the shared component system, with
- * a warm palette: off-white paper, aubergine ink, plum for links and buttons,
- * marigold only on dark bands. Verdict colours mark research-log results. */
+/* Personal-site tokens, "Lamplight": reading by a desk lamp at night. Deep
+ * indigo paper, warm paper-white ink, lamp gold for links and buttons, and
+ * dusky rose on the darker bands. Verdict colours mark research-log results. */
 @theme static {
-  --color-paper: #faf8f4; --color-paper-2: #f2ede5; --color-paper-3: #e8e1d6; --color-paper-4: #dcd3c6;
-  --color-ink: #2a1e2c; --color-ink-2: #514353; --color-muted: #6d6170;
-  --color-rule: rgb(42 30 44 / 0.12); --color-rule-2: rgb(42 30 44 / 0.24);
-  --color-accent: #7a2e63; --color-accent-2: #64224f; --color-accent-ink: #ffffff; --color-accent-wash: rgb(122 46 99 / 0.07); --color-focus: #7a2e63;
-  --color-signal: #7a2e63; --color-signal-2: #64224f; --color-signal-edge: #7a2e63; --color-signal-ink: #ffffff;
-  --color-marigold: #f2a93b;
-  --color-holds: #2f6b3f; --color-partial: #a0620b; --color-fails: #a3322a; --color-neutral: #8a7f8c;
-  --color-success: #2b7a4b; --color-warning: #9a5b0f; --color-error: #b3261e;
-  --font-display: var(--font-plex), ui-sans-serif, system-ui, sans-serif;
+  --color-paper: #1c1a2e; --color-paper-2: #24213a; --color-paper-3: #2f2b48; --color-paper-4: #3b3656;
+  --color-ink: #f5ecdd; --color-ink-2: #d8cdbf; --color-muted: #a69db0;
+  --color-rule: rgb(245 236 221 / 0.12); --color-rule-2: rgb(245 236 221 / 0.24);
+  --color-accent: #f4b860; --color-accent-2: #f8cb85; --color-accent-ink: #1c1a2e; --color-accent-wash: rgb(244 184 96 / 0.08); --color-focus: #f4b860;
+  --color-signal: #f4b860; --color-signal-2: #f8cb85; --color-signal-edge: #f4b860; --color-signal-ink: #1c1a2e;
+  --color-marigold: #f4b860; --color-rose: #f39a8b;
+  --color-holds: #86c995; --color-partial: #f2b75c; --color-fails: #f08d7f; --color-neutral: #9e97a8;
+  --color-success: #86c995; --color-warning: #f2b75c; --color-error: #f08d7f;
+  --font-display: var(--font-fraunces), Georgia, serif;
   --font-body: var(--font-plex), ui-sans-serif, system-ui, sans-serif;
   --font-outlier: var(--font-plex-mono), ui-monospace, "SF Mono", Menlo, monospace;
   --text-xs: 0.8125rem; --text-sm: 0.875rem; --text-md: 1rem; --text-lg: 1.25rem; --text-xl: 1.5625rem; --text-2xl: 1.953rem; --text-3xl: 2.441rem;
   --text-display-s: clamp(2.25rem, 4vw + 0.5rem, 3.75rem); --text-display: clamp(2.75rem, 5vw + 1rem, 5.25rem);
   --text-section: clamp(2rem, 2.5vw + 1rem, 3.25rem); --text-title: clamp(1.25rem, 0.75vw + 0.875rem, 1.625rem); --text-lead: clamp(1.125rem, 0.35vw + 1rem, 1.375rem);
-  --tracking-display: -0.022em;
+  --tracking-display: -0.015em;
   --radius-card: 6px; --radius-control: 6px; --radius-pill: 999px; --shadow-card: none;
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1); --ease-in: cubic-bezier(0.7, 0, 0.84, 0); --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
 }
@@ -24,7 +24,7 @@
   --space-3xs: 2px; --space-2xs: 4px; --space-xs: 8px; --space-sm: 12px; --space-md: 16px; --space-lg: 24px; --space-xl: 40px; --space-2xl: 64px; --space-3xl: 96px; --space-4xl: 144px;
   --dur-micro: 120ms; --dur-short: 220ms; --dur-long: 420ms;
   --container: 1440px; --gutter: 64px; --gap-columns: 32px; --section-gap-s: 120px; --section-gap: 144px; --section-gap-l: 176px;
-  --rule-hair: 1px; --display-weight: 600; --nav-h: 72px;
+  --rule-hair: 1px; --display-weight: 500; --nav-h: 72px;
   --z-base: 1; --z-raised: 10; --z-dropdown: 100; --z-sticky: 200; --z-sticky-nav: 300; --z-modal: 400; --z-toast: 500; --z-tooltip: 600;
-  color-scheme: light;
+  color-scheme: dark;
 }

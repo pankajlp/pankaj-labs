@@ -59,6 +59,9 @@ export default function Navbar() {
           </div>
 
           <div className="flex items-center gap-2">
+            <a href={`/surprise?from=${encodeURIComponent(pathname)}`} className="btn btn-quiet btn-sm" rel="nofollow">
+              Surprise me
+            </a>
             <button
               type="button"
               onClick={() => setMenuOpen((v) => !v)}
@@ -88,6 +91,9 @@ export default function Navbar() {
                 </Link>
               ))}
             </div>
+            <a href={`/surprise?from=${encodeURIComponent(pathname)}`} rel="nofollow" className="btn mt-8 self-start">
+              Surprise me
+            </a>
           </nav>
         </div>
       )}

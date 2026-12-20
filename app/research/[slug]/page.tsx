@@ -23,6 +23,12 @@ export default async function StudyPage({ params }: { params: Promise<{ slug: st
   const s = getStudy(slug);
   if (!s) notFound();
 
+  // Two more rechecks to read next, teased by their opening sentence only.
+  const all = getStudies();
+  const at = all.findIndex((x) => x.slug === s.slug);
+  const more = [all[(at + 1) % all.length], all[(at + 2) % all.length]].filter((x) => x.slug !== s.slug);
+  const opening = (text: string) => text.split(/(?<=\.)\s/)[0];
+
   const facts: [string, React.ReactNode][] = [
     ["Paper", s.doi ? <a className="link" href={`https://doi.org/${s.doi}`}>{s.paper}{s.year ? `, ${s.year}` : ""}</a> : `${s.paper}${s.year ? `, ${s.year}` : ""}`],
     ["Result", <><span className="verdict" data-o={s.outcome}>{OUTCOMES[s.outcome]}</span><span className="block mt-1">{s.verdict}</span></>],
@@ -69,6 +75,21 @@ export default async function StudyPage({ params }: { params: Promise<{ slug: st
               <h2 className="text-xl">Log</h2>
               <div className="research-body mt-3" dangerouslySetInnerHTML={{ __html: s.log }} />
             </section>
+          )}
+          {more.length > 0 && (
+            <aside className="mt-20 border-t border-rule-2 pt-10" aria-labelledby="next-recheck">
+              <h2 id="next-recheck" className="text-2xl md:text-3xl">Another recheck</h2>
+              <div className="mt-8 grid grid-cols-1 md:grid-cols-2 gap-x-[var(--gap-columns)] gap-y-6">
+                {more.map((m) => (
+                  <Link key={m.slug} href={`/research/${m.slug}`} className="group block rounded-[var(--radius-card)] border border-rule-2 bg-paper-2 p-6 transition-colors duration-200 hover:border-accent">
+                    <p className="meta m-0">{m.field}</p>
+                    <h3 className="mt-2 transition-colors duration-200 group-hover:text-accent">{m.title}</h3>
+                    <p className="text-ink-2 mt-3 m-0">{opening(m.plain)}</p>
+                    <p className="mt-4 m-0 text-sm font-semibold text-accent">Does it hold up?</p>
+                  </Link>
+                ))}
+              </div>
+            </aside>
           )}
         </article>
       </main>
