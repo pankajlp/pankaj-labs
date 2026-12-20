@@ -100,3 +100,28 @@ body { text-rendering: optimizeLegibility; }
 .verdict[data-o="holds"] { --v: var(--color-holds); }
 .verdict[data-o="partial"] { --v: var(--color-partial); }
 .verdict[data-o="does-not-hold"] { --v: var(--color-fails); }
+
+/* Research flow diagram: numbered steps joined by arrowheads. Stacked on
+   phones (arrows point down), one row on wide screens (arrows point right). */
+.flow { display: grid; gap: 1.75rem; list-style: none; margin: 0; padding: 0; }
+.flow[data-o="holds"] { --v: var(--color-holds); }
+.flow[data-o="partial"] { --v: var(--color-partial); }
+.flow[data-o="does-not-hold"] { --v: var(--color-fails); }
+.flow[data-o="scan"], .flow[data-o="in-progress"] { --v: var(--color-accent); }
+.flow-step { position: relative; background: var(--color-paper-2); border: 1px solid var(--color-rule-2); border-radius: var(--radius-card); padding: 1rem 1.1rem 1.1rem; }
+.flow-step:last-child { border-color: var(--v); background: color-mix(in srgb, var(--v) 9%, var(--color-paper)); }
+.flow-label { font-weight: 600; color: var(--color-accent); font-size: var(--text-sm); }
+.flow-step:last-child .flow-label { color: var(--v); }
+.flow-step + .flow-step::before { content: ""; position: absolute; left: 1.5rem; top: -1.3rem; border-left: 7px solid transparent; border-right: 7px solid transparent; border-top: 9px solid var(--color-accent); }
+@media (min-width: 1024px) {
+  .flow { grid-template-columns: repeat(var(--n), minmax(0, 1fr)); gap: 1.6rem; }
+  .flow-step + .flow-step::before { left: -1.25rem; top: 50%; transform: translateY(-50%); border-top: 7px solid transparent; border-bottom: 7px solid transparent; border-right: 0; border-left: 9px solid var(--color-accent); }
+}
+
+/* Folded technical detail on study pages. */
+.research-tech { border-top: 1px solid var(--color-rule-2); border-bottom: 1px solid var(--color-rule-2); }
+.research-tech > summary { cursor: pointer; list-style: none; padding: var(--space-md) 0; font-weight: 600; display: flex; justify-content: space-between; gap: 1rem; }
+.research-tech > summary::-webkit-details-marker { display: none; }
+.research-tech > summary::after { content: "+"; color: var(--color-accent); font-size: 1.25em; line-height: 1; }
+.research-tech[open] > summary::after { content: "–"; }
+.research-tech > .research-body { padding-bottom: var(--space-lg); }
