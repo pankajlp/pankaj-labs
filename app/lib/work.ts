@@ -24,7 +24,7 @@ export const workGroups: WorkGroup[] = [
     id: "replications",
     title: "Rechecking published studies",
     intro:
-      "I rerun published prediction studies from the authors' own data and code, and contact the authors before anything goes public. Some hold up. Some don't.",
+      "I rerun published studies from the authors' own data and code, and contact the authors before anything goes public. Some hold up. Some don't.",
     items: [
       {
         title: "Beck & Jackson (2022), Psychological Science",
@@ -67,6 +67,37 @@ export const workGroups: WorkGroup[] = [
         summary:
           "A follow-up to the Fisher recheck: 3 of 8 person-specific studies with public code use the same flipping default, and two labs have since fixed it themselves.",
         links: [{ label: "Scan and results", href: gh("pankajlp/roc-direction-scan") }],
+      },
+      {
+        title: "Anthrobots, Gumuskaya et al. (2025), Advanced Science",
+        status: "Shared with authors",
+        summary:
+          "The lab's pipeline reproduces. The stated gene cutoff doesn't match, FOXA2 goes the other way, and most changes are shared with standard airway culture.",
+        links: [{ label: "Code and findings", href: gh("pankajlp/anthrobot-reanalysis") }],
+      },
+      {
+        title: "Xenobots, Pai et al. (2025), Communications Biology",
+        status: "Shared with authors",
+        summary:
+          "Differential expression reproduces in scale. The variability result comes mostly from the method, and the \"unique\" genes are expressed in ordinary organoids.",
+        links: [{ label: "Code and findings", href: gh("pankajlp/xenobot-reanalysis") }],
+      },
+      {
+        title: "Frog embryo groups, Kuchling et al. (2024), Nature Communications",
+        status: "Shared with authors",
+        summary:
+          "The RNA-seq pipeline reproduces, but \"distinct transcriptional signatures\" doesn't follow from two non-overlapping gene lists.",
+        links: [{ label: "Code and findings", href: gh("pankajlp/embryo-groups-reanalysis") }],
+      },
+      {
+        title: "Replication Desk",
+        status: "Live",
+        summary:
+          "Five checks for common errors in published results: p-values that don't match their test statistic, impossible means, flipped AUCs, gains smaller than seed noise, and repeated measures counted as people. The numbers come from code in your browser; the AI only picks and explains the check.",
+        links: [
+          { label: "Open", href: "https://replication-desk.pages.dev" },
+          { label: "Code", href: gh("pankajlp/replication-desk") },
+        ],
       },
     ],
   },
@@ -155,6 +186,13 @@ export const workGroups: WorkGroup[] = [
         links: [{ label: "Code", href: gh("pankajlp/texttosql-app") }],
       },
       {
+        title: "AI Procurement Intelligence",
+        status: "Open source",
+        summary:
+          "Ask questions about RFQs, prices and shipments in plain English: a local LLM writes schema-aware SQL and DuckDB answers it.",
+        links: [{ label: "Code", href: gh("NordNeuron/ai-procurement-intelligence") }],
+      },
+      {
         title: "Probe: AI web security agent",
         status: "Open source",
         summary:
@@ -197,6 +235,13 @@ export const workGroups: WorkGroup[] = [
         summary:
           "A Strava-style run, ride and hike tracker for iOS and Android: on-device GPS, background tracking, offline-first sync, segments with leaderboards, challenges, clubs and a social feed. Expo and React Native.",
         links: [{ label: "Code", href: gh("pankajlp/stridr-app") }],
+      },
+      {
+        title: "Job Radar",
+        status: "Demo, on my machine",
+        summary:
+          "Pulls listings from job boards and company career pages, ranks each new job against your resume and alerts you to strong matches. It drafts cover notes that are checked against what the resume actually says, and tracks applications through to offer.",
+        links: [{ label: "Open", href: "https://jobradar.tail341e11.ts.net" }],
       },
       {
         title: "Commonplace",
@@ -278,6 +323,13 @@ export const workGroups: WorkGroup[] = [
           { label: "Open", href: "https://pankajlp.github.io/algo-arsenal/" },
           { label: "Code", href: gh("pankajlp/algo-arsenal") },
         ],
+      },
+      {
+        title: "Saral",
+        status: "Experimental",
+        summary:
+          "A programming language in Hinglish, with Hindi keywords in Roman script, for new coders in India for whom English is the first hurdle. It has a built-in for writing numbers in lakhs and crores.",
+        links: [{ label: "Code", href: gh("pankajlp/saral_programming") }],
       },
     ],
   },
