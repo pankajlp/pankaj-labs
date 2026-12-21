@@ -14,6 +14,14 @@ export type Article = {
 
 export const articles: Article[] = [
   {
+    href: "/insights/the-name-nobody-owns",
+    title: "The Name Nobody Owns: Skill Rotsquatting and the Agent That Keeps Trying",
+    category: "AI Security",
+    description: "Bloom Security found more than 5,000 agent skills that tell agents to install packages anyone can now register. The dead names are old news; the agent that answers a failed install by searching for a substitute is the part to fix.",
+    image: "",
+    meta: "December 2026 · 8 min read"
+  },
+  {
     href: "/insights/quoting-in-minutes-revoking-in-hours",
     title: "Quoting in Minutes, Revoking in Hours: What Freight Agents Need Before Speed",
     category: "Agentic AI",
