@@ -90,10 +90,30 @@ export const workGroups: WorkGroup[] = [
         links: [{ label: "Code and findings", href: gh("pankajlp/embryo-groups-reanalysis") }],
       },
       {
+        title: "SRSF1 and aging, Plesa et al. (2026), Nature Aging",
+        status: "Shared with authors",
+        summary:
+          "The 14% longer lifespan in old mice reproduces and is robust, and SRSF1 stands out in the screen. But among people over 30, the model that estimates a cell's age does worse than guessing the group's average, and two other reported genes don't reproduce.",
+        links: [
+          { label: "Read the recheck", href: "/research/srsf1-2026" },
+          { label: "Code and findings", href: gh("pankajlp/srsf1-reanalysis") },
+        ],
+      },
+      {
+        title: "Young ovary factors and the aging male brain (2026 preprint)",
+        status: "Shared with authors",
+        summary:
+          "The preprint's gene statistics count cell nuclei, not mice. Counting mice, the young female plasma effect holds (294 genes) and the ovary transplant effect doesn't appear.",
+        links: [
+          { label: "Read the recheck", href: "/research/young-ovary-2026" },
+          { label: "Code and findings", href: gh("pankajlp/ovary-cognition-reanalysis") },
+        ],
+      },
+      {
         title: "Replication Desk",
         status: "Live",
         summary:
-          "Five checks for common errors in published results: p-values that don't match their test statistic, impossible means, flipped AUCs, gains smaller than seed noise, and repeated measures counted as people. The numbers come from code in your browser; the AI only picks and explains the check.",
+          "Give it a study's DOI or paste a passage, and it redoes the sums and marks what doesn't add up. Seven checks, including p-values, intervals, percentages, impossible means and flipped AUCs. The numbers come from code in your browser; the AI only picks and explains the check.",
         links: [
           { label: "Open", href: "https://replication-desk.pages.dev" },
           { label: "Code", href: gh("pankajlp/replication-desk") },
@@ -162,6 +182,13 @@ export const workGroups: WorkGroup[] = [
         links: [{ label: "Code", href: gh("pankajlp/hey-buddy") }],
       },
       {
+        title: "Freefall",
+        status: "Runs locally",
+        summary:
+          "Tell your Mac what to do and it clicks and types for you while you keep talking. Correct it mid-task, pause it or stop it by voice; it asks before risky steps like sending or deleting. An open vision model and Whisper, all on device.",
+        links: [],
+      },
+      {
         title: "Qwen Chat",
         status: "Live demo",
         summary:
@@ -226,7 +253,7 @@ export const workGroups: WorkGroup[] = [
       {
         title: "YouLearnData",
         status: "Live",
-        summary: "Free, interactive Excel practice in the browser, with guided exercises.",
+        summary: "Learn Excel and SQL in the browser, one short lesson at a time: 94 Excel exercises and a free 35-lesson SQL course with 278 more. It tells you straight away if you got it right.",
         links: [{ label: "Open", href: "https://youlearndata.com" }],
       },
       {
@@ -309,9 +336,9 @@ export const workGroups: WorkGroup[] = [
       {
         title: "AI Engineer Field Guide",
         status: "Live",
-        summary: "42 interactive lessons on LLMs, RAG, LangGraph, agents, MCP, fine-tuning, evals and production.",
+        summary: "44 plain-language lessons on LLMs, RAG, LangGraph, agents, MCP, fine-tuning, evals and production, with 23 Python exercises you run in the page.",
         links: [
-          { label: "Open", href: "https://pankajs-mac-studio.tail341e11.ts.net/ai-guide/" },
+          { label: "Open", href: "https://pankajlp.github.io/ai-engineer-field-guide/" },
           { label: "Code", href: gh("pankajlp/ai-engineer-field-guide") },
         ],
       },
