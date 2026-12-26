@@ -26,7 +26,7 @@ const tools: Tool[] = [
     status: "Live",
     image: "/images/tools/replication-desk.webp",
     description:
-      "Check a paper's numbers before you trust them: p-values that don't match their test statistic, impossible means, flipped AUCs, gains smaller than seed noise, and repeated measures counted as people.",
+      "Check a paper's numbers before you trust them. Give it a study's DOI or paste a passage, and it redoes the sums, marks what doesn't add up and explains why in plain words.",
     href: "https://replication-desk.pages.dev",
     githubUrl: "https://github.com/pankajlp/replication-desk",
   },
@@ -51,7 +51,7 @@ const tools: Tool[] = [
     title: "YouLearnData",
     status: "Live",
     image: "/images/tools/youlearndata.webp",
-    description: "Interactive Excel practice in the browser, with guided exercises.",
+    description: "Learn Excel and SQL one short lesson at a time, with 94 Excel exercises and 278 SQL ones. You find out straight away if you got it right.",
     href: "https://youlearndata.com",
   },
   {
