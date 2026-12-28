@@ -14,6 +14,14 @@ export type Article = {
 
 export const articles: Article[] = [
   {
+    href: "/insights/the-rows-not-in-the-launch-table",
+    title: "The Rows Not in the Launch Table: What Opus 5.6's Regressions Say About Benchmarks",
+    category: "AI Evaluation",
+    description: "Claude Opus 5.6's launch post shows it beating its predecessor on every row; its system card shows it losing on office work, clinical tasks and long-context coding, one of them decided by a single harness detail. What a benchmark score actually measures, and what to check before an upgrade ships.",
+    image: "",
+    meta: "December 2026 · 8 min read"
+  },
+  {
     href: "/insights/the-name-nobody-owns",
     title: "The Name Nobody Owns: Skill Rotsquatting and the Agent That Keeps Trying",
     category: "AI Security",
